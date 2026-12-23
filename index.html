@@ -87,7 +87,8 @@
       border: 2px solid var(--gold);
       background: radial-gradient(circle at top, #181e2c 0%, var(--bg) 85%);
       flex-shrink: 0;
-      overflow: hidden;
+      object-fit: cover;
+      object-position: center 18%;
     }
 
     .brand-signature {
@@ -100,7 +101,7 @@
 
     p.subtitle { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.6; text-align: center; }
 
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 14px; }
 
     .badge {
       font-size: 12px;
@@ -110,6 +111,32 @@
       border: 1px solid rgba(212, 175, 55, 0.35);
       color: #f6e7b2;
     }
+
+    details.specs {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    details.specs summary { cursor: pointer; color: var(--gold); font-weight: 700; }
+    details.specs ul { margin: 8px 0 0; padding-right: 18px; line-height: 1.7; }
+
+    .ref-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .ref-bar strong { color: var(--gold); letter-spacing: 0.4px; }
 
     .field { margin-bottom: 14px; }
     label { display: block; font-size: 13px; margin-bottom: 6px; color: #dce2ea; }
@@ -172,16 +199,16 @@
     .btn-primary:hover { background: var(--gold-hover); }
     .btn-primary:disabled { opacity: 0.7; cursor: wait; }
 
-    .actions-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-    @media (max-width: 520px) { .actions-row { grid-template-columns: 1fr; } }
+    .actions-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    @media (max-width: 560px) { .actions-row { grid-template-columns: repeat(2, 1fr); } }
 
     .btn-secondary {
-      padding: 11px 10px;
+      padding: 10px 8px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--input-bg);
       color: var(--text);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -229,7 +256,7 @@
     @media print {
       body { background: #fff; color: #000; padding: 0; }
       .card { box-shadow: none; border: 1px solid #ccc; background: #fff; color: #000; max-width: 100%; }
-      .quick-qty, .btn-primary, .actions-row, .meta-bar, .status-msg { display: none; }
+      details.specs, .quick-qty, .btn-primary, .actions-row, .meta-bar, .status-msg { display: none; }
       input, select, textarea { border: 1px solid #999; background: #fff; color: #000; }
       .brand-title, .brand-signature { color: #000; }
       .badge { color: #333; border-color: #999; background: #f5f5f5; }
@@ -254,10 +281,7 @@
       <h1 class="brand-title">شركة دهب المميزة للمقاولات</h1>
       <div class="brand-sub">طبالي</div>
       <div class="founder-box">
-        <svg class="founder-avatar" viewBox="0 0 64 64" role="img" aria-label="أيقونة طارق السيد">
-          <circle cx="32" cy="23" r="11" fill="#d4af37" />
-          <path d="M11 58c2-12 10-20 21-20s19 8 21 20" fill="#e5c454" />
-        </svg>
+        <img class="founder-avatar" src="founder-anime.jpg" alt="طارق السيد" />
         <span class="brand-signature">طارق السيد</span>
       </div>
     </header>
@@ -268,6 +292,19 @@
       <span class="badge">فرز أول / جاهزة للتسليم</span>
       <span class="badge">تسعير فوري بالريال</span>
       <span class="badge">تأكيد مباشر عبر واتساب</span>
+    </div>
+
+    <details class="specs">
+      <summary>مقارنة سريعة بين مقاسات الطبالي</summary>
+      <ul>
+        <li><strong>120×100 (18 ريال):</strong> المقاس الأكثر شيوعاً للشحن العام والمستودعات.</li>
+        <li><strong>110×110 (21 ريال):</strong> مناسب للأحمال المربعة والتوزيع المتوازن.</li>
+      </ul>
+    </details>
+
+    <div class="ref-bar">
+      <span>رقم مرجعي للطلب:</span>
+      <strong id="orderRef">DHB-000000-00</strong>
     </div>
 
     <form id="palletForm">
@@ -289,6 +326,14 @@
 
       <div class="row">
         <div class="field">
+          <label for="deliveryMode">آلية التوريد *</label>
+          <select id="deliveryMode" required>
+            <option value="توصيل للموقع (يُحدّد حسب المدينة)">توصيل للموقع</option>
+            <option value="استلام من المستودع">استلام من المستودع</option>
+          </select>
+        </div>
+
+        <div class="field">
           <label for="palletType">نوع الطبلية *</label>
           <select id="palletType" required>
             <option value="">اختر النوع والسعر</option>
@@ -296,18 +341,18 @@
             <option value="طبالي 110*110 — 21 ريال" data-price="21">طبالي 110*110 — 21 ريال</option>
           </select>
         </div>
+      </div>
 
-        <div class="field">
-          <label for="quantity">الكمية *</label>
-          <input id="quantity" type="number" min="1" required placeholder="مثال: 50" />
-          <div class="quick-qty" aria-label="كميات سريعة">
-            <button type="button" class="qty-chip" data-qty="25">25</button>
-            <button type="button" class="qty-chip" data-qty="50">50</button>
-            <button type="button" class="qty-chip" data-qty="100">100</button>
-            <button type="button" class="qty-chip" data-qty="200">200</button>
-          </div>
-          <span class="hint">يُفضّل تحديد الكمية كاملة، وتكلفة النقل تختلف حسب المدينة (الحد الأدنى يُحدّد حسب الاتفاق).</span>
+      <div class="field">
+        <label for="quantity">الكمية *</label>
+        <input id="quantity" type="number" min="1" required placeholder="مثال: 50" />
+        <div class="quick-qty" aria-label="كميات سريعة">
+          <button type="button" class="qty-chip" data-qty="25">25</button>
+          <button type="button" class="qty-chip" data-qty="50">50</button>
+          <button type="button" class="qty-chip" data-qty="100">100</button>
+          <button type="button" class="qty-chip" data-qty="200">200</button>
         </div>
+        <span class="hint">يُفضّل تحديد الكمية كاملة، وتكلفة النقل تختلف حسب المدينة (الحد الأدنى يُحدّد حسب الاتفاق).</span>
       </div>
 
       <div class="total-box">
@@ -326,9 +371,10 @@
       <button type="submit" id="submitBtn" class="btn-primary">إرسال الطلب عبر واتساب</button>
 
       <div class="actions-row">
-        <button type="button" id="copySummaryBtn" class="btn-secondary">نسخ ملخص الطلب</button>
+        <button type="button" id="copySummaryBtn" class="btn-secondary">نسخ الملخص</button>
         <button type="button" id="shareLinkBtn" class="btn-secondary">مشاركة الرابط</button>
-        <button type="button" id="printQuoteBtn" class="btn-secondary">طباعة عرض سعر</button>
+        <button type="button" id="printQuoteBtn" class="btn-secondary">طباعة عرض</button>
+        <button type="button" id="newOrderBtn" class="btn-secondary">طلب جديد</button>
       </div>
 
       <div class="meta-bar">
@@ -353,26 +399,54 @@
     const nameEl = document.getElementById("customerName");
     const phoneEl = document.getElementById("phone");
     const cityEl = document.getElementById("city");
+    const deliveryEl = document.getElementById("deliveryMode");
     const selectEl = document.getElementById("palletType");
     const qtyEl = document.getElementById("quantity");
     const notesEl = document.getElementById("notes");
     const totalEl = document.getElementById("totalPrice");
+    const orderRefEl = document.getElementById("orderRef");
     const statusEl = document.getElementById("statusMsg");
     const submitBtn = document.getElementById("submitBtn");
     const savedBadge = document.getElementById("savedBadge");
 
+    function generateOrderRef() {
+      const now = new Date();
+      const y = String(now.getFullYear()).slice(-2);
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      const rand = String(Math.floor(10 + Math.random() * 89));
+      return `DHB-${y}${m}${d}-${rand}`;
+    }
+
+    let currentOrderRef = generateOrderRef();
+    orderRefEl.textContent = currentOrderRef;
+
+    function normalizePhone(val) {
+      const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+      return val
+        .replace(/[٠-٩]/g, (ch) => String(arabicDigits.indexOf(ch)))
+        .replace(/[^\d+]/g, "")
+        .trim();
+    }
+
+    function isValidPhone(val) {
+      const digits = val.replace(/\D/g, "");
+      return digits.length >= 9 && digits.length <= 15;
+    }
+
     function showStatus(text) {
       statusEl.textContent = text;
       clearTimeout(showStatus._t);
-      showStatus._t = setTimeout(() => { statusEl.textContent = ""; }, 3000);
+      showStatus._t = setTimeout(() => { statusEl.textContent = ""; }, 3200);
     }
 
     function saveCustomerData() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           customerName: nameEl.value.trim(),
-          phone: phoneEl.value.trim(),
-          city: cityEl.value.trim()
+          phone: normalizePhone(phoneEl.value),
+          city: cityEl.value.trim(),
+          deliveryMode: deliveryEl.value
         }));
       } catch {}
     }
@@ -385,6 +459,7 @@
         if (data.customerName) nameEl.value = data.customerName;
         if (data.phone) phoneEl.value = data.phone;
         if (data.city) cityEl.value = data.city;
+        if (data.deliveryMode) deliveryEl.value = data.deliveryMode;
         if (data.customerName || data.phone || data.city) {
           savedBadge.textContent = "تم استرجاع بياناتك المحفوظة";
         }
@@ -402,11 +477,14 @@
 
     function buildSummary() {
       const { unitPrice, qty, total } = updateTotal();
+      const cleanPhone = normalizePhone(phoneEl.value);
       return (
         `طلب طبالي جديد - شركة دهب المميزة للمقاولات\n` +
+        `الرقم المرجعي: ${currentOrderRef}\n` +
         `الاسم / الشركة: ${nameEl.value.trim() || "غير محدد"}\n` +
-        `رقم الجوال: ${phoneEl.value.trim() || "غير محدد"}\n` +
+        `رقم الجوال: ${cleanPhone || "غير محدد"}\n` +
         `المدينة / الموقع: ${cityEl.value.trim() || "غير محدد"}\n` +
+        `آلية التوريد: ${deliveryEl.value}\n` +
         `نوع الطبلية: ${selectEl.value || "غير محدد"}\n` +
         `سعر الوحدة: ${unitPrice} ريال\n` +
         `الكمية: ${qty}\n` +
@@ -415,7 +493,14 @@
       );
     }
 
-    [nameEl, phoneEl, cityEl].forEach((el) => el.addEventListener("input", saveCustomerData));
+    [nameEl, cityEl].forEach((el) => el.addEventListener("input", saveCustomerData));
+    deliveryEl.addEventListener("change", saveCustomerData);
+    phoneEl.addEventListener("input", () => {
+      const normalized = normalizePhone(phoneEl.value);
+      if (phoneEl.value !== normalized) phoneEl.value = normalized;
+      saveCustomerData();
+    });
+
     selectEl.addEventListener("change", updateTotal);
     qtyEl.addEventListener("input", updateTotal);
 
@@ -424,6 +509,16 @@
         qtyEl.value = btn.dataset.qty;
         updateTotal();
       });
+    });
+
+    document.getElementById("newOrderBtn").addEventListener("click", () => {
+      selectEl.value = "";
+      qtyEl.value = "";
+      notesEl.value = "";
+      currentOrderRef = generateOrderRef();
+      orderRefEl.textContent = currentOrderRef;
+      updateTotal();
+      showStatus("تم تجهيز طلب جديد برقم مرجعي مختلف.");
     });
 
     document.getElementById("clearSavedBtn").addEventListener("click", () => {
@@ -470,7 +565,15 @@
 
     document.getElementById("palletForm").addEventListener("submit", function (e) {
       e.preventDefault();
+      const cleanPhone = normalizePhone(phoneEl.value);
+      if (!isValidPhone(cleanPhone)) {
+        phoneEl.focus();
+        showStatus("تأكد من إدخال رقم جوال صحيح (9 إلى 15 رقماً).");
+        return;
+      }
+      phoneEl.value = cleanPhone;
       saveCustomerData();
+
       const message = buildSummary();
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       submitBtn.disabled = true;
