@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>شركة دهب المميزة للمقاولات | طلب طبالي</title>
+  <meta name="description" content="اطلب طبالي 120×100 و110×110 من شركة دهب المميزة للمقاولات مع حساب فوري للإجمالي وتحويل مباشر على واتساب." />
+  <meta property="og:title" content="شركة دهب المميزة للمقاولات — طبالي" />
+  <meta property="og:description" content="التزامنا بالمواعيد خط أحمر — التسليم بيتم بالضبط زي ما اتفقنا." />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
@@ -37,7 +41,7 @@
 
     .card {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -52,6 +56,17 @@
       border-bottom: 1px solid var(--border);
     }
 
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
     .brand-title {
       margin: 0 0 6px;
       font-size: 25px;
@@ -60,27 +75,65 @@
     }
 
     .brand-sub {
-      margin: 0 0 8px;
+      margin: 0 0 12px;
       font-size: 18px;
       font-weight: 700;
       color: var(--gold);
     }
 
+    .founder-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: radial-gradient(circle at top, #181e2c 0%, var(--bg) 85%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .founder-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle at top, #181e2c 0%, var(--bg) 85%);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
     .brand-signature {
       margin: 0;
       font-family: "Aref Ruqaa", cursive, serif;
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 400;
       color: #dce2ea;
       letter-spacing: 0.5px;
+      line-height: 1.1;
     }
 
     p.subtitle {
-      margin: 0 0 20px;
+      margin: 0 0 14px;
       color: var(--muted);
       font-size: 14px;
       line-height: 1.6;
       text-align: center;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      font-size: 12px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #f6e7b2;
     }
 
     .field {
@@ -92,6 +145,14 @@
       font-size: 13px;
       margin-bottom: 6px;
       color: #dce2ea;
+    }
+
+    .hint {
+      display: block;
+      margin-top: 5px;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
     }
 
     input,
@@ -131,18 +192,27 @@
       border-radius: 12px;
       padding: 12px 14px;
       margin-bottom: 14px;
+    }
+
+    .total-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 14px;
     }
 
-    .total-box strong {
+    .total-top strong {
       color: var(--gold);
       font-size: 17px;
     }
 
-    button {
+    .total-note {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .btn-primary {
       width: 100%;
       margin-top: 4px;
       padding: 14px;
@@ -155,27 +225,98 @@
       cursor: pointer;
     }
 
-    button:hover {
+    .btn-primary:hover {
       background: var(--gold-hover);
     }
 
-    .note {
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--muted);
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-secondary {
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--gold);
       text-align: center;
+      min-height: 18px;
+    }
+
+    .footer-contact {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .footer-contact a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-contact a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
   <main class="card">
     <header class="brand-header">
+      <div class="brand-logo">
+        <svg viewBox="0 0 96 56" width="84" height="49" role="img" aria-label="شعار طبلية ذهبية">
+          <rect x="8" y="10" width="80" height="10" rx="2" fill="#d4af37" />
+          <rect x="14" y="20" width="10" height="14" fill="#b68e21" />
+          <rect x="43" y="20" width="10" height="14" fill="#e5c454" />
+          <rect x="72" y="20" width="10" height="14" fill="#b68e21" />
+          <rect x="8" y="34" width="80" height="9" rx="2" fill="#d4af37" />
+          <rect x="18" y="43" width="12" height="5" rx="1" fill="#9a7517" />
+          <rect x="42" y="43" width="12" height="5" rx="1" fill="#9a7517" />
+          <rect x="66" y="43" width="12" height="5" rx="1" fill="#9a7517" />
+        </svg>
+      </div>
       <h1 class="brand-title">شركة دهب المميزة للمقاولات</h1>
       <div class="brand-sub">طبالي</div>
-      <div class="brand-signature">طارق السيد</div>
+      <div class="founder-box">
+        <svg class="founder-avatar" viewBox="0 0 64 64" role="img" aria-label="أيقونة طارق السيد">
+          <circle cx="32" cy="23" r="11" fill="#d4af37" />
+          <path d="M11 58c2-12 10-20 21-20s19 8 21 20" fill="#e5c454" />
+        </svg>
+        <span class="brand-signature">طارق السيد</span>
+      </div>
     </header>
 
     <p class="subtitle">التزامنا بالمواعيد خط أحمر — التسليم بيتم بالضبط زي ما اتفقنا.</p>
+
+    <div class="badges">
+      <span class="badge">فرز أول / جاهزة للتسليم</span>
+      <span class="badge">تسعير فوري بالريال</span>
+      <span class="badge">تأكيد مباشر عبر واتساب</span>
+    </div>
 
     <form id="palletForm">
       <div class="field">
@@ -208,12 +349,16 @@
         <div class="field">
           <label for="quantity">الكمية *</label>
           <input id="quantity" type="number" min="1" required placeholder="مثال: 50" />
+          <span class="hint">يُفضّل تحديد الكمية كاملة، وتكلفة النقل تختلف حسب المدينة (الحد الأدنى يُحدّد حسب الاتفاق).</span>
         </div>
       </div>
 
       <div class="total-box">
-        <span>الإجمالي التقديري:</span>
-        <strong id="totalPrice">0 ريال</strong>
+        <div class="total-top">
+          <span>الإجمالي التقديري:</span>
+          <strong id="totalPrice">0 ريال</strong>
+        </div>
+        <div class="total-note">إجمالي تقديري للطبالي فقط قبل اعتماد النقل أو أي رسوم إضافية إن وجدت.</div>
       </div>
 
       <div class="field">
@@ -221,17 +366,38 @@
         <textarea id="notes" rows="3" placeholder="موعد التوصيل أو أي تفاصيل أخرى"></textarea>
       </div>
 
-      <button type="submit">إرسال الطلب عبر واتساب</button>
+      <button type="submit" class="btn-primary">إرسال الطلب عبر واتساب</button>
+
+      <div class="actions-row">
+        <button type="button" id="copySummaryBtn" class="btn-secondary">نسخ ملخص الطلب</button>
+        <button type="button" id="shareLinkBtn" class="btn-secondary">مشاركة رابط الموقع</button>
+      </div>
+
+      <div id="statusMsg" class="status-msg" aria-live="polite"></div>
     </form>
 
-    <div class="note">التحويل المباشر إلى: +966 56 320 6840</div>
+    <div class="footer-contact">
+      <span>واتساب: +966 56 320 6840</span>
+      <a href="tel:+966563206840">اتصال مباشر</a>
+    </div>
   </main>
 
   <script>
     const WHATSAPP_NUMBER = "966563206840";
+    const SHARE_URL = "https://tinyurl.com/company-dahab";
+
     const selectEl = document.getElementById("palletType");
     const qtyEl = document.getElementById("quantity");
     const totalEl = document.getElementById("totalPrice");
+    const statusEl = document.getElementById("statusMsg");
+
+    function showStatus(text) {
+      statusEl.textContent = text;
+      clearTimeout(showStatus._t);
+      showStatus._t = setTimeout(() => {
+        statusEl.textContent = "";
+      }, 3000);
+    }
 
     function updateTotal() {
       const selected = selectEl.options[selectEl.selectedIndex];
@@ -242,20 +408,15 @@
       return { unitPrice, qty, total };
     }
 
-    selectEl.addEventListener("change", updateTotal);
-    qtyEl.addEventListener("input", updateTotal);
-
-    document.getElementById("palletForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      const customerName = document.getElementById("customerName").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const city = document.getElementById("city").value.trim();
-      const palletType = selectEl.value;
+    function buildSummary() {
+      const customerName = document.getElementById("customerName").value.trim() || "غير محدد";
+      const phone = document.getElementById("phone").value.trim() || "غير محدد";
+      const city = document.getElementById("city").value.trim() || "غير محدد";
+      const palletType = selectEl.value || "غير محدد";
       const notes = document.getElementById("notes").value.trim() || "لا توجد";
       const { unitPrice, qty, total } = updateTotal();
 
-      const message =
+      return (
         `طلب طبالي جديد - شركة دهب المميزة للمقاولات\n` +
         `الاسم / الشركة: ${customerName}\n` +
         `رقم الجوال: ${phone}\n` +
@@ -264,8 +425,47 @@
         `سعر الوحدة: ${unitPrice} ريال\n` +
         `الكمية: ${qty}\n` +
         `الإجمالي التقديري: ${total} ريال\n` +
-        `ملاحظات: ${notes}`;
+        `ملاحظات: ${notes}`
+      );
+    }
 
+    selectEl.addEventListener("change", updateTotal);
+    qtyEl.addEventListener("input", updateTotal);
+
+    document.getElementById("copySummaryBtn").addEventListener("click", async () => {
+      const summary = buildSummary();
+      try {
+        await navigator.clipboard.writeText(summary);
+        showStatus("تم نسخ ملخص الطلب.");
+      } catch {
+        showStatus("تعذر النسخ تلقائياً، جرّب إرسال الطلب عبر واتساب.");
+      }
+    });
+
+    document.getElementById("shareLinkBtn").addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "شركة دهب المميزة للمقاولات — طبالي",
+            text: "اطلب طبالي واحسب الإجمالي مباشرة عبر واتساب:",
+            url: SHARE_URL,
+          });
+          return;
+        } catch {
+          // fallback to clipboard if user cancels
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(SHARE_URL);
+        showStatus("تم نسخ رابط الموقع.");
+      } catch {
+        showStatus(SHARE_URL);
+      }
+    });
+
+    document.getElementById("palletForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const message = buildSummary();
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank", "noopener,noreferrer");
     });
