@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COMPANY.DAHB | طلب طبالي</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #131720;
+      --text: #f3f5f8;
+      --muted: #9aa4b2;
+      --gold: #d4af37;
+      --gold-hover: #e5c454;
+      --border: rgba(255, 255, 255, 0.12);
+      --input-bg: #0d1017;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #181e2c 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+
+    p.subtitle {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #dce2ea;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    button {
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--gold);
+      color: #0b0d12;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--gold-hover);
+    }
+
+    .note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">COMPANY.DAHB</span>
+    <h1>نموذج طلب طبالي</h1>
+    <p class="subtitle">عبّي بيانات الطلب وسيتم تحويلك مباشرة إلى واتساب لإتمام التأكيد والتسعير.</p>
+
+    <form id="palletForm">
+      <div class="field">
+        <label for="customerName">الاسم أو اسم الشركة *</label>
+        <input id="customerName" type="text" required placeholder="مثال: مؤسسة النور التجارية" />
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="phone">رقم الجوال *</label>
+          <input id="phone" type="tel" required placeholder="05xxxxxxxx" />
+        </div>
+
+        <div class="field">
+          <label for="city">المدينة / موقع التسليم *</label>
+          <input id="city" type="text" required placeholder="الرياض - حي..." />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="palletType">نوع الطبلية *</label>
+          <select id="palletType" required>
+            <option value="">اختر النوع</option>
+            <option value="خشب جديد">خشب جديد</option>
+            <option value="خشب مستعمل">خشب مستعمل</option>
+            <option value="يورو (Euro)">يورو (Euro)</option>
+            <option value="بلاستيك">بلاستيك</option>
+            <option value="مقاس خاص">مقاس خاص</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="quantity">الكمية *</label>
+          <input id="quantity" type="number" min="1" required placeholder="مثال: 50" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="notes">ملاحظات إضافية</label>
+        <textarea id="notes" rows="3" placeholder="المقاس المطلوب، موعد التوصيل، أو أي تفاصيل أخرى"></textarea>
+      </div>
+
+      <button type="submit">إرسال الطلب عبر واتساب</button>
+    </form>
+
+    <div class="note">التحويل المباشر إلى: +966 56 320 6840</div>
+  </main>
+
+  <script>
+    const WHATSAPP_NUMBER = "966563206840";
+
+    document.getElementById("palletForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const customerName = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const city = document.getElementById("city").value.trim();
+      const palletType = document.getElementById("palletType").value;
+      const quantity = document.getElementById("quantity").value.trim();
+      const notes = document.getElementById("notes").value.trim() || "لا توجد";
+
+      const message =
+        `طلب طبالي جديد - COMPANY.DAHB\n` +
+        `الاسم / الشركة: ${customerName}\n` +
+        `رقم الجوال: ${phone}\n` +
+        `المدينة / الموقع: ${city}\n` +
+        `نوع الطبلية: ${palletType}\n` +
+        `الكمية: ${quantity}\n` +
+        `ملاحظات: ${notes}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
