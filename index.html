@@ -107,9 +107,26 @@
       }
     }
 
+    .total-box {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .total-box strong {
+      color: var(--gold);
+      font-size: 17px;
+    }
+
     button {
       width: 100%;
-      margin-top: 8px;
+      margin-top: 4px;
       padding: 14px;
       border: none;
       border-radius: 12px;
@@ -161,11 +178,8 @@
           <label for="palletType">نوع الطبلية *</label>
           <select id="palletType" required>
             <option value="">اختر النوع</option>
-            <option value="خشب جديد">خشب جديد</option>
-            <option value="خشب مستعمل">خشب مستعمل</option>
-            <option value="يورو (Euro)">يورو (Euro)</option>
-            <option value="بلاستيك">بلاستيك</option>
-            <option value="مقاس خاص">مقاس خاص</option>
+            <option value="طبالي مقاس 120*100" data-price="18">طبالي مقاس 120*100 — 18</option>
+            <option value="طبالي 110*110" data-price="21">طبالي 110*110 — 21</option>
           </select>
         </div>
 
@@ -175,9 +189,14 @@
         </div>
       </div>
 
+      <div class="total-box">
+        <span>الإجمالي التقديري:</span>
+        <strong id="totalPrice">0</strong>
+      </div>
+
       <div class="field">
         <label for="notes">ملاحظات إضافية</label>
-        <textarea id="notes" rows="3" placeholder="المقاس المطلوب، موعد التوصيل، أو أي تفاصيل أخرى"></textarea>
+        <textarea id="notes" rows="3" placeholder="موعد التوصيل أو أي تفاصيل أخرى"></textarea>
       </div>
 
       <button type="submit">إرسال الطلب عبر واتساب</button>
@@ -188,6 +207,21 @@
 
   <script>
     const WHATSAPP_NUMBER = "966563206840";
+    const selectEl = document.getElementById("palletType");
+    const qtyEl = document.getElementById("quantity");
+    const totalEl = document.getElementById("totalPrice");
+
+    function updateTotal() {
+      const selected = selectEl.options[selectEl.selectedIndex];
+      const unitPrice = Number(selected?.dataset?.price || 0);
+      const qty = Number(qtyEl.value || 0);
+      const total = unitPrice > 0 && qty > 0 ? unitPrice * qty : 0;
+      totalEl.textContent = total.toLocaleString("en-US");
+      return { unitPrice, qty, total };
+    }
+
+    selectEl.addEventListener("change", updateTotal);
+    qtyEl.addEventListener("input", updateTotal);
 
     document.getElementById("palletForm").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -195,9 +229,9 @@
       const customerName = document.getElementById("customerName").value.trim();
       const phone = document.getElementById("phone").value.trim();
       const city = document.getElementById("city").value.trim();
-      const palletType = document.getElementById("palletType").value;
-      const quantity = document.getElementById("quantity").value.trim();
+      const palletType = selectEl.value;
       const notes = document.getElementById("notes").value.trim() || "لا توجد";
+      const { unitPrice, qty, total } = updateTotal();
 
       const message =
         `طلب طبالي جديد - COMPANY.DAHB\n` +
@@ -205,7 +239,9 @@
         `رقم الجوال: ${phone}\n` +
         `المدينة / الموقع: ${city}\n` +
         `نوع الطبلية: ${palletType}\n` +
-        `الكمية: ${quantity}\n` +
+        `سعر الوحدة: ${unitPrice}\n` +
+        `الكمية: ${qty}\n` +
+        `الإجمالي التقديري: ${total}\n` +
         `ملاحظات: ${notes}`;
 
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
