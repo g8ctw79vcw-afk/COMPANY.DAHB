@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>COMPANY.DAHB | طلب طبالي</title>
+  <title>شركة دهب المميزة للمقاولات | طلب طبالي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0b0d12;
@@ -42,27 +45,54 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      color: var(--gold);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      background: rgba(212, 175, 55, 0.08);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+    .brand-header {
+      text-align: center;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
     }
 
-    h1 {
+    .brand-title {
       margin: 0 0 6px;
-      font-size: 24px;
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .brand-signature {
+      margin: 0;
+      font-family: "Aref Ruqaa", cursive, serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: #dce2ea;
+      letter-spacing: 0.5px;
     }
 
     p.subtitle {
-      margin: 0 0 22px;
+      margin: 0 0 14px;
       color: var(--muted);
       font-size: 14px;
       line-height: 1.6;
+      text-align: center;
+    }
+
+    .price-banner {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #f6e7b2;
+      text-align: center;
     }
 
     .field {
@@ -151,9 +181,17 @@
 </head>
 <body>
   <main class="card">
-    <span class="badge">COMPANY.DAHB</span>
-    <h1>نموذج طلب طبالي</h1>
+    <header class="brand-header">
+      <h1 class="brand-title">شركة دهب المميزة للمقاولات</h1>
+      <div class="brand-sub">طبالي</div>
+      <div class="brand-signature">طارق السيد</div>
+    </header>
+
     <p class="subtitle">عبّي بيانات الطلب وسيتم تحويلك مباشرة إلى واتساب لإتمام التأكيد والتسعير.</p>
+
+    <div class="price-banner">
+      أسعارنا محدّثة ومظبوطة 100%: طبالي مقاس 120×100 بسعر <strong>18 ريال</strong>، وطبالي 110×110 بسعر <strong>21 ريال</strong>.
+    </div>
 
     <form id="palletForm">
       <div class="field">
@@ -178,8 +216,8 @@
           <label for="palletType">نوع الطبلية *</label>
           <select id="palletType" required>
             <option value="">اختر النوع</option>
-            <option value="طبالي مقاس 120*100" data-price="18">طبالي مقاس 120*100 — 18</option>
-            <option value="طبالي 110*110" data-price="21">طبالي 110*110 — 21</option>
+            <option value="طبالي مقاس 120*100" data-price="18">طبالي مقاس 120*100 — 18 ريال</option>
+            <option value="طبالي 110*110" data-price="21">طبالي 110*110 — 21 ريال</option>
           </select>
         </div>
 
@@ -191,7 +229,7 @@
 
       <div class="total-box">
         <span>الإجمالي التقديري:</span>
-        <strong id="totalPrice">0</strong>
+        <strong id="totalPrice">0 ريال</strong>
       </div>
 
       <div class="field">
@@ -216,7 +254,7 @@
       const unitPrice = Number(selected?.dataset?.price || 0);
       const qty = Number(qtyEl.value || 0);
       const total = unitPrice > 0 && qty > 0 ? unitPrice * qty : 0;
-      totalEl.textContent = total.toLocaleString("en-US");
+      totalEl.textContent = `${total.toLocaleString("en-US")} ريال`;
       return { unitPrice, qty, total };
     }
 
@@ -234,14 +272,14 @@
       const { unitPrice, qty, total } = updateTotal();
 
       const message =
-        `طلب طبالي جديد - COMPANY.DAHB\n` +
+        `طلب طبالي جديد - شركة دهب المميزة للمقاولات\n` +
         `الاسم / الشركة: ${customerName}\n` +
         `رقم الجوال: ${phone}\n` +
         `المدينة / الموقع: ${city}\n` +
         `نوع الطبلية: ${palletType}\n` +
-        `سعر الوحدة: ${unitPrice}\n` +
+        `سعر الوحدة: ${unitPrice} ريال\n` +
         `الكمية: ${qty}\n` +
-        `الإجمالي التقديري: ${total}\n` +
+        `الإجمالي التقديري: ${total} ريال\n` +
         `ملاحظات: ${notes}`;
 
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
