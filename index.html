@@ -76,22 +76,10 @@
     }
 
     p.subtitle {
-      margin: 0 0 14px;
+      margin: 0 0 20px;
       color: var(--muted);
       font-size: 14px;
       line-height: 1.6;
-      text-align: center;
-    }
-
-    .price-banner {
-      background: rgba(212, 175, 55, 0.1);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 20px;
-      font-size: 14px;
-      line-height: 1.65;
-      color: #f6e7b2;
       text-align: center;
     }
 
@@ -187,11 +175,7 @@
       <div class="brand-signature">طارق السيد</div>
     </header>
 
-    <p class="subtitle">عبّي بيانات الطلب وسيتم تحويلك مباشرة إلى واتساب لإتمام التأكيد والتسعير.</p>
-
-    <div class="price-banner">
-      أسعارنا محدّثة ومظبوطة 100%: طبالي مقاس 120×100 بسعر <strong>18 ريال</strong>، وطبالي 110×110 بسعر <strong>21 ريال</strong>.
-    </div>
+    <p class="subtitle">التزامنا بالمواعيد خط أحمر — التسليم بيتم بالضبط زي ما اتفقنا.</p>
 
     <form id="palletForm">
       <div class="field">
@@ -215,9 +199,9 @@
         <div class="field">
           <label for="palletType">نوع الطبلية *</label>
           <select id="palletType" required>
-            <option value="">اختر النوع</option>
-            <option value="طبالي مقاس 120*100" data-price="18">طبالي مقاس 120*100 — 18 ريال</option>
-            <option value="طبالي 110*110" data-price="21">طبالي 110*110 — 21 ريال</option>
+            <option value="">اختر النوع والسعر</option>
+            <option value="طبالي مقاس 120*100 — 18 ريال" data-price="18">طبالي مقاس 120*100 — 18 ريال</option>
+            <option value="طبالي 110*110 — 21 ريال" data-price="21">طبالي 110*110 — 21 ريال</option>
           </select>
         </div>
 
