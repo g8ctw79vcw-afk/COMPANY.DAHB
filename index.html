@@ -8,6 +8,8 @@
   <meta property="og:title" content="شركة دهب المميزة للمقاولات — طبالي" />
   <meta property="og:description" content="التزامنا بالمواعيد خط أحمر — التسليم بيتم بالضبط زي ما اتفقنا." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://g8ctw79vcw-afk.github.io/COMPANY.DAHB/" />
+  <meta property="og:image" content="https://g8ctw79vcw-afk.github.io/COMPANY.DAHB/founder-anime.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
@@ -23,9 +25,7 @@
       --input-bg: #0d1017;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -67,19 +67,8 @@
       border: 1px solid rgba(212, 175, 55, 0.3);
     }
 
-    .brand-title {
-      margin: 0 0 6px;
-      font-size: 25px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .brand-sub {
-      margin: 0 0 12px;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--gold);
-    }
+    .brand-title { margin: 0 0 6px; font-size: 25px; font-weight: 800; color: var(--text); }
+    .brand-sub { margin: 0 0 12px; font-size: 18px; font-weight: 700; color: var(--gold); }
 
     .founder-box {
       display: inline-flex;
@@ -105,27 +94,13 @@
       margin: 0;
       font-family: "Aref Ruqaa", cursive, serif;
       font-size: 25px;
-      font-weight: 400;
       color: #dce2ea;
-      letter-spacing: 0.5px;
       line-height: 1.1;
     }
 
-    p.subtitle {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
-      text-align: center;
-    }
+    p.subtitle { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.6; text-align: center; }
 
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 18px;
-    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; }
 
     .badge {
       font-size: 12px;
@@ -136,28 +111,11 @@
       color: #f6e7b2;
     }
 
-    .field {
-      margin-bottom: 14px;
-    }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; margin-bottom: 6px; color: #dce2ea; }
+    .hint { display: block; margin-top: 5px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
 
-    label {
-      display: block;
-      font-size: 13px;
-      margin-bottom: 6px;
-      color: #dce2ea;
-    }
-
-    .hint {
-      display: block;
-      margin-top: 5px;
-      font-size: 11.5px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    input,
-    select,
-    textarea {
+    input, select, textarea {
       width: 100%;
       padding: 12px 14px;
       border-radius: 10px;
@@ -168,23 +126,23 @@
       outline: none;
     }
 
-    input:focus,
-    select:focus,
-    textarea:focus {
-      border-color: var(--gold);
-    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
 
-    .row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
 
-    @media (max-width: 520px) {
-      .row {
-        grid-template-columns: 1fr;
-      }
+    .quick-qty { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .qty-chip {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
+    .qty-chip:hover { border-color: var(--gold); color: var(--gold); }
 
     .total-box {
       background: rgba(212, 175, 55, 0.08);
@@ -194,23 +152,9 @@
       margin-bottom: 14px;
     }
 
-    .total-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-    }
-
-    .total-top strong {
-      color: var(--gold);
-      font-size: 17px;
-    }
-
-    .total-note {
-      margin-top: 6px;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
+    .total-top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+    .total-top strong { color: var(--gold); font-size: 17px; }
+    .total-note { margin-top: 6px; font-size: 11.5px; color: var(--muted); }
 
     .btn-primary {
       width: 100%;
@@ -225,40 +169,46 @@
       cursor: pointer;
     }
 
-    .btn-primary:hover {
-      background: var(--gold-hover);
-    }
+    .btn-primary:hover { background: var(--gold-hover); }
+    .btn-primary:disabled { opacity: 0.7; cursor: wait; }
 
-    .actions-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
+    .actions-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    @media (max-width: 520px) { .actions-row { grid-template-columns: 1fr; } }
 
     .btn-secondary {
-      padding: 11px 12px;
+      padding: 11px 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--input-bg);
       color: var(--text);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .btn-secondary:hover {
-      border-color: var(--gold);
-      color: var(--gold);
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
     }
 
-    .status-msg {
-      margin-top: 10px;
-      font-size: 12.5px;
+    .link-btn {
+      background: none;
+      border: none;
       color: var(--gold);
-      text-align: center;
-      min-height: 18px;
+      font-size: 11.5px;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
     }
+
+    .status-msg { margin-top: 10px; font-size: 12.5px; color: var(--gold); text-align: center; min-height: 18px; }
 
     .footer-contact {
       margin-top: 14px;
@@ -273,14 +223,16 @@
       color: var(--muted);
     }
 
-    .footer-contact a {
-      color: var(--gold);
-      text-decoration: none;
-      font-weight: 600;
-    }
+    .footer-contact a { color: var(--gold); text-decoration: none; font-weight: 600; }
+    .footer-contact a:hover { text-decoration: underline; }
 
-    .footer-contact a:hover {
-      text-decoration: underline;
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #ccc; background: #fff; color: #000; max-width: 100%; }
+      .quick-qty, .btn-primary, .actions-row, .meta-bar, .status-msg { display: none; }
+      input, select, textarea { border: 1px solid #999; background: #fff; color: #000; }
+      .brand-title, .brand-signature { color: #000; }
+      .badge { color: #333; border-color: #999; background: #f5f5f5; }
     }
   </style>
 </head>
@@ -329,7 +281,6 @@
           <label for="phone">رقم الجوال *</label>
           <input id="phone" type="tel" required placeholder="05xxxxxxxx" />
         </div>
-
         <div class="field">
           <label for="city">المدينة / موقع التسليم *</label>
           <input id="city" type="text" required placeholder="الرياض - حي..." />
@@ -349,6 +300,12 @@
         <div class="field">
           <label for="quantity">الكمية *</label>
           <input id="quantity" type="number" min="1" required placeholder="مثال: 50" />
+          <div class="quick-qty" aria-label="كميات سريعة">
+            <button type="button" class="qty-chip" data-qty="25">25</button>
+            <button type="button" class="qty-chip" data-qty="50">50</button>
+            <button type="button" class="qty-chip" data-qty="100">100</button>
+            <button type="button" class="qty-chip" data-qty="200">200</button>
+          </div>
           <span class="hint">يُفضّل تحديد الكمية كاملة، وتكلفة النقل تختلف حسب المدينة (الحد الأدنى يُحدّد حسب الاتفاق).</span>
         </div>
       </div>
@@ -366,11 +323,17 @@
         <textarea id="notes" rows="3" placeholder="موعد التوصيل أو أي تفاصيل أخرى"></textarea>
       </div>
 
-      <button type="submit" class="btn-primary">إرسال الطلب عبر واتساب</button>
+      <button type="submit" id="submitBtn" class="btn-primary">إرسال الطلب عبر واتساب</button>
 
       <div class="actions-row">
         <button type="button" id="copySummaryBtn" class="btn-secondary">نسخ ملخص الطلب</button>
-        <button type="button" id="shareLinkBtn" class="btn-secondary">مشاركة رابط الموقع</button>
+        <button type="button" id="shareLinkBtn" class="btn-secondary">مشاركة الرابط</button>
+        <button type="button" id="printQuoteBtn" class="btn-secondary">طباعة عرض سعر</button>
+      </div>
+
+      <div class="meta-bar">
+        <span id="savedBadge">يتم حفظ بياناتك تلقائياً على جهازك</span>
+        <button type="button" id="clearSavedBtn" class="link-btn">مسح البيانات المحفوظة</button>
       </div>
 
       <div id="statusMsg" class="status-msg" aria-live="polite"></div>
@@ -385,18 +348,47 @@
   <script>
     const WHATSAPP_NUMBER = "966563206840";
     const SHARE_URL = "https://tinyurl.com/company-dahab";
+    const STORAGE_KEY = "dahab_pallet_customer_v1";
 
+    const nameEl = document.getElementById("customerName");
+    const phoneEl = document.getElementById("phone");
+    const cityEl = document.getElementById("city");
     const selectEl = document.getElementById("palletType");
     const qtyEl = document.getElementById("quantity");
+    const notesEl = document.getElementById("notes");
     const totalEl = document.getElementById("totalPrice");
     const statusEl = document.getElementById("statusMsg");
+    const submitBtn = document.getElementById("submitBtn");
+    const savedBadge = document.getElementById("savedBadge");
 
     function showStatus(text) {
       statusEl.textContent = text;
       clearTimeout(showStatus._t);
-      showStatus._t = setTimeout(() => {
-        statusEl.textContent = "";
-      }, 3000);
+      showStatus._t = setTimeout(() => { statusEl.textContent = ""; }, 3000);
+    }
+
+    function saveCustomerData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          customerName: nameEl.value.trim(),
+          phone: phoneEl.value.trim(),
+          city: cityEl.value.trim()
+        }));
+      } catch {}
+    }
+
+    function loadCustomerData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.customerName) nameEl.value = data.customerName;
+        if (data.phone) phoneEl.value = data.phone;
+        if (data.city) cityEl.value = data.city;
+        if (data.customerName || data.phone || data.city) {
+          savedBadge.textContent = "تم استرجاع بياناتك المحفوظة";
+        }
+      } catch {}
     }
 
     function updateTotal() {
@@ -409,33 +401,43 @@
     }
 
     function buildSummary() {
-      const customerName = document.getElementById("customerName").value.trim() || "غير محدد";
-      const phone = document.getElementById("phone").value.trim() || "غير محدد";
-      const city = document.getElementById("city").value.trim() || "غير محدد";
-      const palletType = selectEl.value || "غير محدد";
-      const notes = document.getElementById("notes").value.trim() || "لا توجد";
       const { unitPrice, qty, total } = updateTotal();
-
       return (
         `طلب طبالي جديد - شركة دهب المميزة للمقاولات\n` +
-        `الاسم / الشركة: ${customerName}\n` +
-        `رقم الجوال: ${phone}\n` +
-        `المدينة / الموقع: ${city}\n` +
-        `نوع الطبلية: ${palletType}\n` +
+        `الاسم / الشركة: ${nameEl.value.trim() || "غير محدد"}\n` +
+        `رقم الجوال: ${phoneEl.value.trim() || "غير محدد"}\n` +
+        `المدينة / الموقع: ${cityEl.value.trim() || "غير محدد"}\n` +
+        `نوع الطبلية: ${selectEl.value || "غير محدد"}\n` +
         `سعر الوحدة: ${unitPrice} ريال\n` +
         `الكمية: ${qty}\n` +
         `الإجمالي التقديري: ${total} ريال\n` +
-        `ملاحظات: ${notes}`
+        `ملاحظات: ${notesEl.value.trim() || "لا توجد"}`
       );
     }
 
+    [nameEl, phoneEl, cityEl].forEach((el) => el.addEventListener("input", saveCustomerData));
     selectEl.addEventListener("change", updateTotal);
     qtyEl.addEventListener("input", updateTotal);
 
+    document.querySelectorAll(".qty-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        qtyEl.value = btn.dataset.qty;
+        updateTotal();
+      });
+    });
+
+    document.getElementById("clearSavedBtn").addEventListener("click", () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      nameEl.value = "";
+      phoneEl.value = "";
+      cityEl.value = "";
+      savedBadge.textContent = "تم مسح البيانات المحفوظة";
+      showStatus("تم مسح بيانات العميل المحفوظة.");
+    });
+
     document.getElementById("copySummaryBtn").addEventListener("click", async () => {
-      const summary = buildSummary();
       try {
-        await navigator.clipboard.writeText(summary);
+        await navigator.clipboard.writeText(buildSummary());
         showStatus("تم نسخ ملخص الطلب.");
       } catch {
         showStatus("تعذر النسخ تلقائياً، جرّب إرسال الطلب عبر واتساب.");
@@ -448,12 +450,10 @@
           await navigator.share({
             title: "شركة دهب المميزة للمقاولات — طبالي",
             text: "اطلب طبالي واحسب الإجمالي مباشرة عبر واتساب:",
-            url: SHARE_URL,
+            url: SHARE_URL
           });
           return;
-        } catch {
-          // fallback to clipboard if user cancels
-        }
+        } catch {}
       }
       try {
         await navigator.clipboard.writeText(SHARE_URL);
@@ -463,12 +463,28 @@
       }
     });
 
+    document.getElementById("printQuoteBtn").addEventListener("click", () => {
+      updateTotal();
+      window.print();
+    });
+
     document.getElementById("palletForm").addEventListener("submit", function (e) {
       e.preventDefault();
+      saveCustomerData();
       const message = buildSummary();
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري فتح واتساب...";
+      showStatus("تم تجهيز الطلب، جاري التحويل لواتساب.");
       window.open(url, "_blank", "noopener,noreferrer");
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "إرسال الطلب عبر واتساب";
+      }, 1500);
     });
+
+    loadCustomerData();
+    updateTotal();
   </script>
 </body>
 </html>
