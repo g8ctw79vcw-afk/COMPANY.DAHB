@@ -26,6 +26,7 @@
       --accent-border: rgba(212, 175, 55, 0.55);
       --border: rgba(255, 255, 255, 0.12);
       --input-bg: #0b0e14;
+      --danger: #ef4444;
     }
 
     * { box-sizing: border-box; }
@@ -117,7 +118,7 @@
       border: 1px solid var(--border); border-radius: 16px; padding: 20px;
     }
 
-    .header { text-align: center; margin-bottom: 14px; }
+    .header { text-align: center; margin-bottom: 18px; }
     .pallet-box {
       display: inline-flex; align-items: center; justify-content: center;
       width: 76px; height: 58px; border-radius: 14px;
@@ -139,12 +140,6 @@
       background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35);
     }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
-
-    .meta-bar {
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-      background: var(--input-bg); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; font-size: 13px;
-    }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
     .field { margin-bottom: 10px; }
@@ -193,17 +188,31 @@
       border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-weight: 700;
       cursor: pointer; background: transparent; color: var(--text);
     }
+    button.danger {
+      border: 1px solid rgba(239, 68, 68, 0.45); border-radius: 10px; padding: 8px 12px; font-weight: 700;
+      cursor: pointer; background: rgba(239, 68, 68, 0.12); color: #fca5a5; font-size: 12px;
+    }
 
     .orders { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 14px; }
+    .orders-head {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+    }
+    .orders-summary {
+      background: var(--input-bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 12px; margin-bottom: 10px;
+      font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
     .order-card {
       background: var(--input-bg); border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
+    .order-btns { display: flex; gap: 6px; align-items: center; }
   </style>
 </head>
 <body>
   <div id="splash" aria-hidden="true">
-    <img class="splash-avatar" src="founder-anime.jpg" alt="شركة دهب" decoding="async" />
+    <img id="splashImg" class="splash-avatar" src="founder-anime.jpg" alt="شركة دهب" decoding="async" />
     <div class="splash-title">شركة دهب</div>
     <div class="splash-sub">COMPANY DHB</div>
     <div class="splash-badge">
@@ -239,11 +248,6 @@
       </div>
       <div><span class="pill"><span class="dot"></span>جاهزون لاستقبال الطلبات</span></div>
     </header>
-
-    <div class="meta-bar">
-      <span>مرجع الطلب: <strong id="refText">DHB-261224-01</strong></span>
-      <span>النسخة: <strong>v2.7 ذهبية</strong></span>
-    </div>
 
     <form id="orderForm">
       <div class="grid">
@@ -308,7 +312,14 @@
     </form>
 
     <section class="orders">
-      <h2 style="margin:0 0 10px;font-size:17px;">سجل الطلبات (<span id="count">0</span>)</h2>
+      <div class="orders-head">
+        <h2 style="margin:0;font-size:17px;">سجل الطلبات (<span id="count">0</span>)</h2>
+        <button type="button" class="danger" id="clearAll">مسح الكل</button>
+      </div>
+      <div class="orders-summary">
+        <span>إجمالي الطبالي: <strong id="totalQty">0</strong></span>
+        <span>إجمالي المبالغ (شامل الضريبة): <strong id="totalAmount">0.00</strong></span>
+      </div>
       <div id="ordersList"></div>
     </section>
   </main>
@@ -319,6 +330,7 @@
     const UNIT_PRICES = { p110: 18, p120: 21 };
     const VAT_RATE = 0.15;
     const KEY = "dhb_orders_v1";
+    const DRAFT_KEY = "dhb_draft_v1";
 
     const SAUDI_REGIONS = {
       "الرياض": ["الرياض", "الخرج", "الدرعية", "المجمعة", "الدوادمي", "الزلفي", "وادي الدواسر", "عفيف", "مكان آخر"],
@@ -337,7 +349,9 @@
     };
 
     const splashEl = document.getElementById("splash");
+    const splashImg = document.getElementById("splashImg");
     function hideSplash() { splashEl.classList.add("hide"); }
+    splashImg.addEventListener("error", () => { splashImg.style.display = "none"; hideSplash(); });
     setTimeout(hideSplash, 1100);
     window.addEventListener("load", () => setTimeout(hideSplash, 500));
 
@@ -348,6 +362,25 @@
     const regionEl = document.getElementById("regionSelect");
     const cityEl = document.getElementById("citySelect");
     const customCityEl = document.getElementById("customCity");
+    const form = document.getElementById("orderForm");
+    const nameEl = document.getElementById("name");
+    const phoneEl = document.getElementById("phone");
+    const qtyEl = document.getElementById("qty");
+    const typeEl = document.getElementById("type");
+    const notesEl = document.getElementById("notes");
+    const listEl = document.getElementById("ordersList");
+    const countEl = document.getElementById("count");
+    const totalQtyEl = document.getElementById("totalQty");
+    const totalAmountEl = document.getElementById("totalAmount");
+
+    let currentRef = makeRef();
+    document.getElementById("vatRateText").textContent = (VAT_RATE * 100).toFixed(0);
+
+    function makeRef() {
+      const d = new Date();
+      const stamp = `${String(d.getFullYear()).slice(-2)}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+      return `DHB-${stamp}-${Math.floor(10 + Math.random() * 89)}`;
+    }
 
     function toggleCustomCity() {
       const isOther = cityEl.value === "مكان آخر";
@@ -368,30 +401,12 @@
     regionEl.value = "المدينة المنورة";
     fillCities("المدينة المنورة", "ينبع");
 
-    regionEl.addEventListener("change", () => fillCities(regionEl.value));
-    cityEl.addEventListener("change", toggleCustomCity);
-
     function getSelectedCity() {
       const region = regionEl.value;
       const place = cityEl.value === "مكان آخر"
         ? (customCityEl.value.trim() || "مكان آخر")
         : cityEl.value;
       return `${region} - ${place}`;
-    }
-
-    const form = document.getElementById("orderForm");
-    const qtyEl = document.getElementById("qty");
-    const typeEl = document.getElementById("type");
-    const refEl = document.getElementById("refText");
-    const listEl = document.getElementById("ordersList");
-    const countEl = document.getElementById("count");
-
-    document.getElementById("vatRateText").textContent = (VAT_RATE * 100).toFixed(0);
-
-    function makeRef() {
-      const d = new Date();
-      const stamp = `${String(d.getFullYear()).slice(-2)}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
-      return `DHB-${stamp}-${Math.floor(10 + Math.random() * 89)}`;
     }
 
     function calcPrice() {
@@ -407,8 +422,43 @@
       return { qty, unit, subtotal, vat, total };
     }
 
+    function saveDraft() {
+      const draft = {
+        name: nameEl.value,
+        phone: phoneEl.value,
+        region: regionEl.value,
+        city: cityEl.value,
+        customCity: customCityEl.value,
+        type: typeEl.value,
+        qty: qtyEl.value,
+        notes: notesEl.value
+      };
+      try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch {}
+    }
+
+    function loadDraft() {
+      try {
+        const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+        if (!draft) return;
+        nameEl.value = draft.name || "";
+        phoneEl.value = draft.phone || "";
+        if (draft.region && SAUDI_REGIONS[draft.region]) {
+          regionEl.value = draft.region;
+          fillCities(draft.region, draft.city || "");
+        }
+        customCityEl.value = draft.customCity || "";
+        if (draft.type && UNIT_PRICES[draft.type]) typeEl.value = draft.type;
+        if (draft.qty) qtyEl.value = draft.qty;
+        notesEl.value = draft.notes || "";
+      } catch {}
+    }
+
     function getOrders() {
       try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; }
+    }
+
+    function saveOrders(orders) {
+      localStorage.setItem(KEY, JSON.stringify(orders));
     }
 
     function buildWaText(data) {
@@ -436,6 +486,11 @@
     function render() {
       const orders = getOrders();
       countEl.textContent = orders.length;
+      const sumQty = orders.reduce((acc, o) => acc + Number(o.qty || 0), 0);
+      const sumAmount = orders.reduce((acc, o) => acc + Number(o.total || 0), 0);
+      totalQtyEl.textContent = sumQty;
+      totalAmountEl.textContent = sumAmount.toFixed(2);
+
       if (!orders.length) {
         listEl.innerHTML = `<p style="color:var(--muted);font-size:13px;">لا توجد طلبات بعد.</p>`;
         return;
@@ -443,10 +498,13 @@
       listEl.innerHTML = orders.map((o, idx) => `
         <div class="order-card">
           <div>
-            <strong>${o.ref}</strong> — ${o.name}
+            <strong>${o.name}</strong>
             <div style="color:var(--muted);font-size:12px;">${o.city || ""} | ${o.typeLabel} | الكمية: ${o.qty} | شامل الضريبة: ${Number(o.total).toFixed(2)}</div>
           </div>
-          <button type="button" class="sec" onclick="sendSavedWa(${idx})">واتساب</button>
+          <div class="order-btns">
+            <button type="button" class="sec" onclick="sendSavedWa(${idx})">واتساب</button>
+            <button type="button" class="danger" onclick="deleteOrder(${idx})">حذف</button>
+          </div>
         </div>
       `).join("");
     }
@@ -456,39 +514,63 @@
       if (o) openWhatsApp(buildWaText(o));
     };
 
+    window.deleteOrder = (idx) => {
+      const orders = getOrders();
+      if (!orders[idx]) return;
+      if (!confirm(`حذف طلب "${orders[idx].name}"؟`)) return;
+      orders.splice(idx, 1);
+      saveOrders(orders);
+      render();
+    };
+
+    document.getElementById("clearAll").addEventListener("click", () => {
+      const orders = getOrders();
+      if (!orders.length) return;
+      if (!confirm("هل أنت متأكد من مسح جميع الطلبات المحفوظة؟")) return;
+      saveOrders([]);
+      render();
+    });
+
     document.getElementById("minusBtn").addEventListener("click", () => {
       qtyEl.value = Math.max(1, Number(qtyEl.value || 1) - 1);
       calcPrice();
+      saveDraft();
     });
 
     document.getElementById("plusBtn").addEventListener("click", () => {
       qtyEl.value = Math.max(1, Number(qtyEl.value || 0) + 1);
       calcPrice();
+      saveDraft();
     });
 
     document.querySelectorAll(".preset").forEach(btn => {
       btn.addEventListener("click", () => {
         qtyEl.value = btn.dataset.val;
         calcPrice();
+        saveDraft();
       });
     });
 
-    qtyEl.addEventListener("input", calcPrice);
-    typeEl.addEventListener("change", calcPrice);
+    regionEl.addEventListener("change", () => { fillCities(regionEl.value); saveDraft(); });
+    cityEl.addEventListener("change", () => { toggleCustomCity(); saveDraft(); });
+    [nameEl, phoneEl, customCityEl, qtyEl, notesEl].forEach(el => {
+      el.addEventListener("input", () => { calcPrice(); saveDraft(); });
+    });
+    typeEl.addEventListener("change", () => { calcPrice(); saveDraft(); });
 
     function currentFormOrder() {
       const p = calcPrice();
       return {
-        ref: refEl.textContent,
-        name: document.getElementById("name").value.trim(),
-        phone: document.getElementById("phone").value.trim(),
+        ref: currentRef,
+        name: nameEl.value.trim(),
+        phone: phoneEl.value.trim(),
         city: getSelectedCity(),
         typeLabel: typeEl.options[typeEl.selectedIndex].text,
         qty: p.qty,
         subtotal: p.subtotal.toFixed(2),
         vat: p.vat.toFixed(2),
         total: p.total.toFixed(2),
-        notes: document.getElementById("notes").value.trim()
+        notes: notesEl.value.trim()
       };
     }
 
@@ -497,12 +579,13 @@
       const order = currentFormOrder();
       const orders = getOrders();
       orders.unshift(order);
-      localStorage.setItem(KEY, JSON.stringify(orders));
+      saveOrders(orders);
+      localStorage.removeItem(DRAFT_KEY);
       form.reset();
       qtyEl.value = 25;
       regionEl.value = "المدينة المنورة";
       fillCities("المدينة المنورة", "ينبع");
-      refEl.textContent = makeRef();
+      currentRef = makeRef();
       calcPrice();
       render();
     });
@@ -528,7 +611,7 @@
       a.click();
     });
 
-    refEl.textContent = makeRef();
+    loadDraft();
     calcPrice();
     render();
   </script>
