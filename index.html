@@ -2,12 +2,13 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>COMPANY DHB</title>
   <meta name="description" content="شركة دهب — COMPANY DHB لطلب ومتابعة الطبالي." />
   <meta name="theme-color" content="#08090c" />
   <meta name="apple-mobile-web-app-title" content="شركة دهب" />
   <meta name="application-name" content="شركة دهب" />
+  <link rel="preload" as="image" href="founder-anime.jpg" />
   <link rel="apple-touch-icon" sizes="180x180" href="founder-anime.jpg" />
   <link rel="icon" type="image/jpeg" href="founder-anime.jpg" />
   <link rel="manifest" href="manifest.json" />
@@ -30,53 +31,67 @@
     }
 
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
       padding: 20px;
+      padding-top: calc(20px + env(safe-area-inset-top));
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: var(--bg);
+      background: #08090c;
       color: var(--text);
     }
 
-    /* شاشة البداية */
+    /* شاشة البداية بأسلوب التطبيقات */
     #splash {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at center, #171b24 0%, #08090c 72%);
+      background: radial-gradient(circle at 50% 35%, #1d190e 0%, #0b0d12 58%, #08090c 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      gap: 14px;
+      padding: 24px;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
     }
-    #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    #splash.hide {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
     .splash-avatar {
-      width: 112px; height: 112px; border-radius: 28px;
+      width: 124px; height: 124px; border-radius: 30px;
       object-fit: cover; object-position: center 14%;
       border: 2px solid var(--accent);
-      box-shadow: 0 14px 36px var(--accent-soft);
-      animation: pulseAccent 1.3s ease-in-out infinite alternate;
+      box-shadow: 0 18px 44px rgba(212, 175, 55, 0.25);
+      animation: splashPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both, pulseAccent 1.6s ease-in-out 0.65s infinite alternate;
     }
-    .splash-title { font-size: 22px; font-weight: 800; }
-    .splash-sub { font-size: 12px; color: var(--accent); font-weight: 700; }
-    @keyframes pulseAccent { from { transform: scale(0.97); } to { transform: scale(1.03); } }
+    .splash-title { font-size: 24px; font-weight: 800; letter-spacing: 0.2px; }
+    .splash-sub { font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: 1px; }
+    @keyframes splashPop {
+      from { opacity: 0; transform: scale(0.88); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes pulseAccent { from { transform: scale(0.98); } to { transform: scale(1.03); } }
 
     .splash-badge {
-      margin: 6px auto 0;
-      padding: 12px 24px;
+      margin: 4px auto 0;
+      padding: 13px 26px;
       width: fit-content;
       max-width: calc(100vw - 48px);
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(212, 175, 55, 0.04));
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.14);
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(212, 175, 55, 0.04));
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      box-shadow: 0 12px 32px rgba(212, 175, 55, 0.16);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -88,13 +103,13 @@
       left: -120%;
       width: 65%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 243, 190, 0.22), transparent);
-      animation: goldSweep 2.2s ease-in-out infinite;
+      background: linear-gradient(90deg, transparent, rgba(255, 243, 190, 0.25), transparent);
+      animation: goldSweep 2.1s ease-in-out infinite;
     }
     .splash-welcome {
       margin: 0 auto;
       padding: 0 12px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       color: #f3e2a3;
       letter-spacing: 0.2px;
@@ -103,7 +118,7 @@
     .splash-owner {
       margin: 0 auto;
       padding: 0 16px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--accent);
       text-align: center;
@@ -212,7 +227,7 @@
 </head>
 <body>
   <div id="splash" aria-hidden="true">
-    <img id="splashImg" class="splash-avatar" src="founder-anime.jpg" alt="شركة دهب" decoding="async" />
+    <img id="splashImg" class="splash-avatar" src="founder-anime.jpg" alt="شركة دهب" decoding="sync" fetchpriority="high" />
     <div class="splash-title">شركة دهب</div>
     <div class="splash-sub">COMPANY DHB</div>
     <div class="splash-badge">
@@ -331,7 +346,7 @@
     const VAT_RATE = 0.15;
     const KEY = "dhb_orders_v1";
     const DRAFT_KEY = "dhb_draft_v1";
-    const SPLASH_DURATION = 4500; // 4.5 ثانية
+    const SPLASH_DURATION = 5000; // 5 ثواني
 
     const SAUDI_REGIONS = {
       "الرياض": ["الرياض", "الخرج", "الدرعية", "المجمعة", "الدوادمي", "الزلفي", "وادي الدواسر", "عفيف", "مكان آخر"],
@@ -363,11 +378,8 @@
       splashImg.style.display = "none";
     });
 
-    const splashTimer = setTimeout(hideSplash, SPLASH_DURATION);
-    window.addEventListener("load", () => {
-      clearTimeout(splashTimer);
-      setTimeout(hideSplash, SPLASH_DURATION);
-    });
+    // يبدأ عد الـ 5 ثواني فوراً من أول لحظة فتح الصفحة
+    setTimeout(hideSplash, SPLASH_DURATION);
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", async () => {
