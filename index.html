@@ -16,14 +16,30 @@
 
   <style>
     :root {
-      --bg: #0b0d12;
-      --card: #131720;
+      --bg: #08090c;
+      --card: #11141c;
       --text: #f3f5f8;
       --muted: #9aa4b2;
-      --gold: #d4af37;
-      --gold-hover: #e5c454;
+      --accent: #d4af37;
+      --accent-hover: #f0cf59;
+      --accent-soft: rgba(212, 175, 55, 0.14);
+      --accent-border: rgba(212, 175, 55, 0.55);
       --border: rgba(255, 255, 255, 0.12);
-      --input-bg: #0d1017;
+      --input-bg: #0b0e14;
+    }
+
+    body[data-theme="royal"] {
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.55);
+    }
+
+    body[data-theme="emerald"] {
+      --accent: #10b981;
+      --accent-hover: #34d399;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.55);
     }
 
     * { box-sizing: border-box; }
@@ -35,80 +51,62 @@
       color: var(--text);
     }
 
-    /* شاشة البداية (Splash Screen) */
+    /* شاشة البداية */
     #splash {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at center, #181c26 0%, #0b0d12 72%);
+      background: radial-gradient(circle at center, #171b24 0%, #08090c 72%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
-    #splash.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+    #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .splash-avatar {
-      width: 112px;
-      height: 112px;
-      border-radius: 28px;
-      object-fit: cover;
-      object-position: center 14%;
-      border: 2px solid var(--gold);
-      box-shadow: 0 14px 36px rgba(212, 175, 55, 0.25);
-      animation: pulseGold 1.3s ease-in-out infinite alternate;
+      width: 112px; height: 112px; border-radius: 28px;
+      object-fit: cover; object-position: center 14%;
+      border: 2px solid var(--accent);
+      box-shadow: 0 14px 36px var(--accent-soft);
+      animation: pulseAccent 1.3s ease-in-out infinite alternate;
     }
-    .splash-title {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: 0.3px;
-    }
-    .splash-sub {
-      font-size: 12px;
-      color: var(--gold);
-      font-weight: 700;
-    }
-    @keyframes pulseGold {
-      from { transform: scale(0.97); }
-      to { transform: scale(1.03); }
-    }
+    .splash-title { font-size: 22px; font-weight: 800; }
+    .splash-sub { font-size: 12px; color: var(--accent); font-weight: 700; }
+    @keyframes pulseAccent { from { transform: scale(0.97); } to { transform: scale(1.03); } }
 
     .card {
-      max-width: 720px;
-      margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
+      max-width: 720px; margin: 0 auto; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px; padding: 20px;
     }
+
+    .theme-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px; color: var(--muted);
+    }
+    .theme-swatches { display: flex; gap: 6px; align-items: center; }
+    .swatch {
+      border: 1px solid var(--border); background: var(--input-bg); color: var(--text);
+      padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .swatch.active { border-color: var(--accent); color: var(--accent-hover); background: var(--accent-soft); }
 
     .header { text-align: center; margin-bottom: 14px; }
     .pallet-box {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 74px;
-      height: 56px;
-      border-radius: 14px;
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      margin-bottom: 8px;
-      transition: transform 0.25s ease;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 76px; height: 58px; border-radius: 14px;
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      margin-bottom: 8px; transition: transform 0.25s ease;
     }
     .pallet-box:hover { transform: translateY(-2px); }
     h1 { margin: 0; font-size: 22px; }
-    .sub { color: var(--gold); font-weight: 700; margin: 4px 0 8px; }
+    .sub { color: var(--accent); font-weight: 700; margin: 4px 0 8px; }
     .founder { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px; }
     .founder img {
       width: 44px; height: 44px; border-radius: 50%;
       object-fit: cover; object-position: center 14%;
-      border: 2px solid var(--gold);
+      border: 2px solid var(--accent);
     }
     .pill {
       display: inline-flex; align-items: center; gap: 6px;
@@ -136,31 +134,36 @@
     .qty-stepper input { text-align: center; font-weight: 700; }
     .step-btn {
       width: 44px; height: 42px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--input-bg); color: var(--gold); font-size: 20px; font-weight: 700; cursor: pointer;
+      background: var(--input-bg); color: var(--accent); font-size: 20px; font-weight: 700; cursor: pointer;
     }
 
     .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
     .preset {
       padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 700;
-      border: 1px solid rgba(212, 175, 55, 0.4); background: rgba(212, 175, 55, 0.1); color: var(--gold-hover);
+      border: 1px solid var(--accent-border); background: var(--accent-soft); color: var(--accent-hover);
     }
 
     .price-box {
-      background: var(--input-bg); border: 1px solid rgba(212, 175, 55, 0.35);
+      background: var(--input-bg); border: 1px solid var(--accent-border);
       border-radius: 12px; padding: 12px; margin: 12px 0; font-size: 14px;
     }
     .price-row { display: flex; justify-content: space-between; margin-bottom: 6px; color: var(--muted); }
     .price-total {
       display: flex; justify-content: space-between; padding-top: 8px;
-      border-top: 1px solid var(--border); font-size: 16px; font-weight: 700; color: var(--gold-hover);
+      border-top: 1px solid var(--border); font-size: 16px; font-weight: 700; color: var(--accent-hover);
     }
 
     .actions { display: flex; gap: 8px; flex-wrap: wrap; }
     button.main {
       border: 0; border-radius: 10px; padding: 10px 15px; font-weight: 700; cursor: pointer;
-      background: var(--gold); color: #111;
+      background: var(--accent); color: #0b0d12;
     }
-    button.main:hover { background: var(--gold-hover); }
+    button.main:hover { background: var(--accent-hover); }
+    button.wa {
+      border: 0; border-radius: 10px; padding: 10px 15px; font-weight: 700; cursor: pointer;
+      background: #16a34a; color: #fff;
+    }
+    button.wa:hover { background: #22c55e; }
     button.sec {
       border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-weight: 700;
       cursor: pointer; background: transparent; color: var(--text);
@@ -173,7 +176,7 @@
     }
   </style>
 </head>
-<body>
+<body data-theme="gold">
   <div id="splash" aria-hidden="true">
     <img class="splash-avatar" src="founder-anime.jpg" alt="شركة دهب" decoding="async" />
     <div class="splash-title">شركة دهب</div>
@@ -181,6 +184,15 @@
   </div>
 
   <main class="card">
+    <div class="theme-bar">
+      <span>لون الواجهة:</span>
+      <div class="theme-swatches">
+        <button type="button" class="swatch active" data-theme="gold">ذهبي حاد</button>
+        <button type="button" class="swatch" data-theme="royal">أزرق ملكي</button>
+        <button type="button" class="swatch" data-theme="emerald">زمردي</button>
+      </div>
+    </div>
+
     <header class="header">
       <div class="pallet-box" aria-label="مجسم طبلية ذهبي">
         <svg viewBox="0 0 64 48" width="52" height="38" fill="none">
@@ -210,7 +222,7 @@
 
     <div class="meta-bar">
       <span>مرجع الطلب: <strong id="refText">DHB-261224-01</strong></span>
-      <span>النسخة: <strong>v2.5 سريعة</strong></span>
+      <span>النسخة: <strong>v2.6 جاهزة</strong></span>
     </div>
 
     <form id="orderForm">
@@ -225,14 +237,13 @@
         </div>
         <div class="field">
           <label for="city">المدينة</label>
-          <input id="city" type="text" placeholder="الرياض / طبالي..." />
+          <input id="city" type="text" placeholder="المدينة / الموقع..." />
         </div>
         <div class="field">
           <label for="type">نوع الطبلية</label>
           <select id="type">
-            <option value="standard" selected>خشب قياسي</option>
-            <option value="heavy">تحمل ثقيل</option>
-            <option value="custom">مقاس خاص</option>
+            <option value="p110" selected>طبلية 110 (18)</option>
+            <option value="p120">طبلية 120 (21)</option>
           </select>
         </div>
       </div>
@@ -265,6 +276,7 @@
 
       <div class="actions">
         <button type="submit" class="main">حفظ الطلب</button>
+        <button type="button" class="wa" id="sendWa">إرسال على واتساب</button>
         <button type="button" class="sec" id="copyWa">نسخ ملخص واتساب</button>
         <button type="button" class="sec" id="exportCsv">تصدير CSV</button>
       </div>
@@ -277,24 +289,34 @@
   </main>
 
   <script>
-    const UNIT_PRICES = { standard: 45, heavy: 65, custom: 80 };
+    // ضع رقم واتساب الشركة بصيغة دولية بدون + أو أصفار بادئة (مثال: 2010xxxxxxxx)
+    const WHATSAPP_NUMBER = "";
+    const UNIT_PRICES = { p110: 18, p120: 21 };
     const VAT_RATE = 0.15;
     const KEY = "dhb_orders_v1";
+    const THEME_KEY = "dhb_theme_v1";
 
-    // إخفاء شاشة البداية بسرعة حتى لو الشبكة بطيئة
     const splashEl = document.getElementById("splash");
-    function hideSplash() {
-      splashEl.classList.add("hide");
-    }
+    function hideSplash() { splashEl.classList.add("hide"); }
     setTimeout(hideSplash, 1100);
     window.addEventListener("load", () => setTimeout(hideSplash, 500));
 
-    // تسجيل Service Worker لتسريع الفتح بعد أول زيارة
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+
+    // الألوان
+    function applyTheme(theme) {
+      document.body.setAttribute("data-theme", theme);
+      localStorage.setItem(THEME_KEY, theme);
+      document.querySelectorAll(".swatch").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.theme === theme);
       });
     }
+    document.querySelectorAll(".swatch").forEach(btn => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
+    });
+    applyTheme(localStorage.getItem(THEME_KEY) || "gold");
 
     const form = document.getElementById("orderForm");
     const qtyEl = document.getElementById("qty");
@@ -313,7 +335,7 @@
 
     function calcPrice() {
       const qty = Math.max(1, Number(qtyEl.value || 1));
-      const unit = UNIT_PRICES[typeEl.value] ?? 45;
+      const unit = UNIT_PRICES[typeEl.value] ?? 18;
       const subtotal = qty * unit;
       const vat = subtotal * VAT_RATE;
       const total = subtotal + vat;
@@ -328,6 +350,28 @@
       try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; }
     }
 
+    function buildWaText(data) {
+      return [
+        "شركة دهب — COMPANY DHB",
+        `المرجع: ${data.ref}`,
+        `العميل: ${data.name || "-"}`,
+        data.phone ? `الجوال: ${data.phone}` : null,
+        data.city ? `المدينة: ${data.city}` : null,
+        `النوع: ${data.typeLabel}`,
+        `الكمية: ${data.qty}`,
+        `الإجمالي شامل الضريبة: ${Number(data.total).toFixed(2)}`,
+        data.notes ? `ملاحظات: ${data.notes}` : null
+      ].filter(Boolean).join("\n");
+    }
+
+    function openWhatsApp(text) {
+      const encoded = encodeURIComponent(text);
+      const url = WHATSAPP_NUMBER
+        ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`
+        : `https://wa.me/?text=${encoded}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
     function render() {
       const orders = getOrders();
       countEl.textContent = orders.length;
@@ -335,15 +379,21 @@
         listEl.innerHTML = `<p style="color:var(--muted);font-size:13px;">لا توجد طلبات بعد.</p>`;
         return;
       }
-      listEl.innerHTML = orders.map(o => `
+      listEl.innerHTML = orders.map((o, idx) => `
         <div class="order-card">
           <div>
             <strong>${o.ref}</strong> — ${o.name}
             <div style="color:var(--muted);font-size:12px;">${o.typeLabel} | الكمية: ${o.qty} | شامل الضريبة: ${Number(o.total).toFixed(2)}</div>
           </div>
+          <button type="button" class="sec" onclick="sendSavedWa(${idx})">واتساب</button>
         </div>
       `).join("");
     }
+
+    window.sendSavedWa = (idx) => {
+      const o = getOrders()[idx];
+      if (o) openWhatsApp(buildWaText(o));
+    };
 
     document.getElementById("minusBtn").addEventListener("click", () => {
       qtyEl.value = Math.max(1, Number(qtyEl.value || 1) - 1);
@@ -365,22 +415,25 @@
     qtyEl.addEventListener("input", calcPrice);
     typeEl.addEventListener("change", calcPrice);
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
+    function currentFormOrder() {
       const p = calcPrice();
-      const typeLabel = typeEl.options[typeEl.selectedIndex].text;
-      const order = {
+      return {
         ref: refEl.textContent,
         name: document.getElementById("name").value.trim(),
         phone: document.getElementById("phone").value.trim(),
         city: document.getElementById("city").value.trim(),
-        typeLabel,
+        typeLabel: typeEl.options[typeEl.selectedIndex].text,
         qty: p.qty,
         subtotal: p.subtotal.toFixed(2),
         vat: p.vat.toFixed(2),
         total: p.total.toFixed(2),
         notes: document.getElementById("notes").value.trim()
       };
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const order = currentFormOrder();
       const orders = getOrders();
       orders.unshift(order);
       localStorage.setItem(KEY, JSON.stringify(orders));
@@ -391,18 +444,12 @@
       render();
     });
 
+    document.getElementById("sendWa").addEventListener("click", () => {
+      openWhatsApp(buildWaText(currentFormOrder()));
+    });
+
     document.getElementById("copyWa").addEventListener("click", async () => {
-      const p = calcPrice();
-      const typeLabel = typeEl.options[typeEl.selectedIndex].text;
-      const text = [
-        "شركة دهب — COMPANY DHB",
-        `المرجع: ${refEl.textContent}`,
-        `العميل: ${document.getElementById("name").value.trim() || "-"}`,
-        `النوع: ${typeLabel}`,
-        `الكمية: ${p.qty}`,
-        `الإجمالي شامل الضريبة: ${p.total.toFixed(2)}`
-      ].join("\n");
-      try { await navigator.clipboard.writeText(text); alert("تم نسخ الملخص"); } catch {}
+      try { await navigator.clipboard.writeText(buildWaText(currentFormOrder())); alert("تم نسخ الملخص"); } catch {}
     });
 
     document.getElementById("exportCsv").addEventListener("click", () => {
