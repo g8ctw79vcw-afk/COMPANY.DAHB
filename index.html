@@ -283,3 +283,404 @@
         </div>
         <div class="field">
           <label for="regionSelect">المحافظة / المنطقة</label>
+          <select id="regionSelect"></select>
+        </div>
+        <div class="field">
+          <label for="citySelect">المدينة / المكان</label>
+          <select id="citySelect"></select>
+          <input id="customCity" type="text" placeholder="اكتب اسم الحي أو المكان..." style="display:none;margin-top:8px;" />
+        </div>
+        <div class="field">
+          <label for="type">نوع الطبلية</label>
+          <select id="type">
+            <option value="p110" selected>طبلية 110 (18)</option>
+            <option value="p120">طبلية 120 (21)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="qty">الكمية *</label>
+        <div class="qty-stepper">
+          <button type="button" class="step-btn" id="minusBtn">−</button>
+          <input id="qty" type="number" inputmode="numeric" min="1" value="25" required />
+          <button type="button" class="step-btn" id="plusBtn">+</button>
+        </div>
+        <div class="presets">
+          <button type="button" class="preset" data-val="25">25</button>
+          <button type="button" class="preset" data-val="50">50</button>
+          <button type="button" class="preset" data-val="100">100</button>
+          <button type="button" class="preset" data-val="200">200</button>
+        </div>
+      </div>
+
+      <div class="price-box">
+        <div class="price-row"><span>المجموع قبل الضريبة</span><span id="subtotalText">0.00</span></div>
+        <div class="price-row"><span>الضريبة (<span id="vatRateText">15</span>%)</span><span id="vatText">0.00</span></div>
+        <div class="price-total"><span>الإجمالي شامل الضريبة</span><span id="totalText">0.00</span></div>
+      </div>
+
+      <div class="field">
+        <label for="notes">ملاحظات</label>
+        <textarea id="notes" rows="2" placeholder="ملاحظات التسليم..."></textarea>
+      </div>
+
+      <div id="statusMsg" class="status-msg" aria-live="polite"></div>
+
+      <div class="actions">
+        <button type="submit" class="main">حفظ الطلب</button>
+        <button type="button" class="wa" id="sendWa">إرسال على واتساب</button>
+        <button type="button" class="sec" id="copyWa">نسخ ملخص واتساب</button>
+        <button type="button" class="sec" id="exportCsv">تصدير CSV</button>
+      </div>
+    </form>
+
+    <section class="orders">
+      <div class="orders-head">
+        <h2 style="margin:0;font-size:17px;">سجل الطلبات (<span id="count">0</span>)</h2>
+        <button type="button" class="danger" id="clearAll">مسح الكل</button>
+      </div>
+      <div class="orders-summary">
+        <span>إجمالي الطبالي: <strong id="totalQty">0</strong></span>
+        <span>إجمالي المبالغ (شامل الضريبة): <strong id="totalAmount">0.00</strong></span>
+      </div>
+      <div id="ordersList"></div>
+    </section>
+  </main>
+
+  <script>
+    // ضع رقم واتساب الشركة بصيغة دولية بدون + أو أصفار بادئة (مثال: 2010xxxxxxxx)
+    const WHATSAPP_NUMBER = "";
+    // ضع رابط Web App الخاص بـ Google Apps Script هنا
+    const SHEET_WEBHOOK_URL = "";
+
+    const UNIT_PRICES = { p110: 18, p120: 21 };
+    const VAT_RATE = 0.15;
+    const KEY = "dhb_orders_v1";
+    const DRAFT_KEY = "dhb_draft_v1";
+    const SPLASH_DURATION = 5000; // 5 ثواني
+
+    const SAUDI_REGIONS = {
+      "الرياض": ["الرياض", "الخرج", "الدرعية", "المجمعة", "الدوادمي", "الزلفي", "وادي الدواسر", "عفيف", "مكان آخر"],
+      "مكة المكرمة": ["مكة المكرمة", "جدة", "الطائف", "رابغ", "خليص", "الليث", "القنفذة", "مكان آخر"],
+      "المدينة المنورة": ["ينبع", "ينبع البحر", "ينبع الصناعية", "الهيئة الملكية بينبع", "المدينة المنورة", "العلا", "بدر", "خيبر", "المهد", "الحناكية", "مكان آخر"],
+      "الشرقية": ["الدمام", "الخبر", "الظهران", "الجبيل", "الأحساء", "حفر الباطن", "القطيف", "الخفجي", "مكان آخر"],
+      "القصيم": ["بريدة", "عنيزة", "الرس", "البكيرية", "المذنب", "البدائع", "مكان آخر"],
+      "عسير": ["أبها", "خميس مشيط", "بيشة", "النماص", "محايل عسير", "سراة عبيدة", "مكان آخر"],
+      "تبوك": ["تبوك", "الوجه", "ضباء", "تيماء", "أملج", "حقل", "مكان آخر"],
+      "حائل": ["حائل", "بقعاء", "الغزالة", "الشنان", "مكان آخر"],
+      "الحدود الشمالية": ["عرعر", "رفحاء", "طريف", "العويقيلة", "مكان آخر"],
+      "جازان": ["جازان", "صبيا", "أبو عريش", "صامطة", "بيش", "الدرب", "مكان آخر"],
+      "نجران": ["نجران", "شرورة", "حبونا", "بدر الجنوب", "مكان آخر"],
+      "الباحة": ["الباحة", "بلجرشي", "المندق", "المخواة", "العقيق", "مكان آخر"],
+      "الجوف": ["سكاكا", "القريات", "دومة الجندل", "طبرجل", "مكان آخر"]
+    };
+
+    const splashEl = document.getElementById("splash");
+    const splashImg = document.getElementById("splashImg");
+    let splashDone = false;
+
+    function hideSplash() {
+      if (splashDone) return;
+      splashDone = true;
+      splashEl.classList.add("hide");
+    }
+
+    splashImg.addEventListener("error", () => {
+      splashImg.style.display = "none";
+    });
+
+    setTimeout(hideSplash, SPLASH_DURATION);
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", async () => {
+        try {
+          const reg = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+          reg.update().catch(() => {});
+        } catch {}
+      });
+    }
+
+    const regionEl = document.getElementById("regionSelect");
+    const cityEl = document.getElementById("citySelect");
+    const customCityEl = document.getElementById("customCity");
+    const form = document.getElementById("orderForm");
+    const nameEl = document.getElementById("name");
+    const phoneEl = document.getElementById("phone");
+    const qtyEl = document.getElementById("qty");
+    const typeEl = document.getElementById("type");
+    const notesEl = document.getElementById("notes");
+    const statusMsgEl = document.getElementById("statusMsg");
+    const listEl = document.getElementById("ordersList");
+    const countEl = document.getElementById("count");
+    const totalQtyEl = document.getElementById("totalQty");
+    const totalAmountEl = document.getElementById("totalAmount");
+
+    let currentRef = makeRef();
+    document.getElementById("vatRateText").textContent = (VAT_RATE * 100).toFixed(0);
+
+    function setStatus(msg) {
+      statusMsgEl.textContent = msg;
+    }
+
+    function makeRef() {
+      const d = new Date();
+      const stamp = `${String(d.getFullYear()).slice(-2)}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+      return `DHB-${stamp}-${Math.floor(10 + Math.random() * 89)}`;
+    }
+
+    function toggleCustomCity() {
+      const isOther = cityEl.value === "مكان آخر";
+      customCityEl.style.display = isOther ? "block" : "none";
+      if (!isOther) customCityEl.value = "";
+    }
+
+    function fillCities(region, selectedPlace = "") {
+      const places = SAUDI_REGIONS[region] || ["مكان آخر"];
+      cityEl.innerHTML = places.map(p => `<option value="${p}">${p}</option>`).join("");
+      if (selectedPlace && places.includes(selectedPlace)) {
+        cityEl.value = selectedPlace;
+      }
+      toggleCustomCity();
+    }
+
+    regionEl.innerHTML = Object.keys(SAUDI_REGIONS).map(r => `<option value="${r}">${r}</option>`).join("");
+    regionEl.value = "المدينة المنورة";
+    fillCities("المدينة المنورة", "ينبع");
+
+    function getSelectedCity() {
+      const region = regionEl.value;
+      const place = cityEl.value === "مكان آخر"
+        ? (customCityEl.value.trim() || "مكان آخر")
+        : cityEl.value;
+      return `${region} - ${place}`;
+    }
+
+    function calcPrice() {
+      const qty = Math.max(1, Number(qtyEl.value || 1));
+      const unit = UNIT_PRICES[typeEl.value] ?? 18;
+      const subtotal = qty * unit;
+      const vat = subtotal * VAT_RATE;
+      const total = subtotal + vat;
+
+      document.getElementById("subtotalText").textContent = subtotal.toFixed(2);
+      document.getElementById("vatText").textContent = vat.toFixed(2);
+      document.getElementById("totalText").textContent = total.toFixed(2);
+      return { qty, unit, subtotal, vat, total };
+    }
+
+    function saveDraft() {
+      const draft = {
+        name: nameEl.value,
+        phone: phoneEl.value,
+        region: regionEl.value,
+        city: cityEl.value,
+        customCity: customCityEl.value,
+        type: typeEl.value,
+        qty: qtyEl.value,
+        notes: notesEl.value
+      };
+      try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch {}
+    }
+
+    function loadDraft() {
+      try {
+        const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+        if (!draft) return;
+        nameEl.value = draft.name || "";
+        phoneEl.value = draft.phone || "";
+        if (draft.region && SAUDI_REGIONS[draft.region]) {
+          regionEl.value = draft.region;
+          fillCities(draft.region, draft.city || "");
+        }
+        customCityEl.value = draft.customCity || "";
+        if (draft.type && UNIT_PRICES[draft.type]) typeEl.value = draft.type;
+        if (draft.qty) qtyEl.value = draft.qty;
+        notesEl.value = draft.notes || "";
+      } catch {}
+    }
+
+    function getOrders() {
+      try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; }
+    }
+
+    function saveOrders(orders) {
+      localStorage.setItem(KEY, JSON.stringify(orders));
+    }
+
+    async function sendToGoogleSheets(order) {
+      if (!SHEET_WEBHOOK_URL) {
+        setStatus("تم حفظ الطلب محلياً (أضف رابط Google Sheets لتسجيله أوتوماتيك).");
+        return;
+      }
+      setStatus("جاري إرسال الطلب إلى Google Sheets...");
+      try {
+        await fetch(SHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(order)
+        });
+        setStatus("تم حفظ الطلب محلياً وإرساله إلى Google Sheets.");
+      } catch {
+        setStatus("تم حفظ الطلب محلياً، وتعذر الإرسال إلى Google Sheets الآن.");
+      }
+    }
+
+    function buildWaText(data) {
+      return [
+        "شركة دهب — COMPANY DHB",
+        `المرجع: ${data.ref}`,
+        `العميل: ${data.name || "-"}`,
+        data.phone ? `الجوال: ${data.phone}` : null,
+        data.city ? `الموقع: ${data.city}` : null,
+        `النوع: ${data.typeLabel}`,
+        `الكمية: ${data.qty}`,
+        `الإجمالي شامل الضريبة: ${Number(data.total).toFixed(2)}`,
+        data.notes ? `ملاحظات: ${data.notes}` : null
+      ].filter(Boolean).join("\n");
+    }
+
+    function openWhatsApp(text) {
+      const encoded = encodeURIComponent(text);
+      const url = WHATSAPP_NUMBER
+        ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`
+        : `https://wa.me/?text=${encoded}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function render() {
+      const orders = getOrders();
+      countEl.textContent = orders.length;
+      const sumQty = orders.reduce((acc, o) => acc + Number(o.qty || 0), 0);
+      const sumAmount = orders.reduce((acc, o) => acc + Number(o.total || 0), 0);
+      totalQtyEl.textContent = sumQty;
+      totalAmountEl.textContent = sumAmount.toFixed(2);
+
+      if (!orders.length) {
+        listEl.innerHTML = `<p style="color:var(--muted);font-size:13px;">لا توجد طلبات بعد.</p>`;
+        return;
+      }
+      listEl.innerHTML = orders.map((o, idx) => `
+        <div class="order-card">
+          <div>
+            <strong>${o.name}</strong>
+            <div style="color:var(--muted);font-size:12px;">${o.city || ""} | ${o.typeLabel} | الكمية: ${o.qty} | شامل الضريبة: ${Number(o.total).toFixed(2)}</div>
+          </div>
+          <div class="order-btns">
+            <button type="button" class="sec" onclick="sendSavedWa(${idx})">واتساب</button>
+            <button type="button" class="danger" onclick="deleteOrder(${idx})">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.sendSavedWa = (idx) => {
+      const o = getOrders()[idx];
+      if (o) openWhatsApp(buildWaText(o));
+    };
+
+    window.deleteOrder = (idx) => {
+      const orders = getOrders();
+      if (!orders[idx]) return;
+      if (!confirm(`حذف طلب "${orders[idx].name}"؟`)) return;
+      orders.splice(idx, 1);
+      saveOrders(orders);
+      render();
+    };
+
+    document.getElementById("clearAll").addEventListener("click", () => {
+      const orders = getOrders();
+      if (!orders.length) return;
+      if (!confirm("هل أنت متأكد من مسح جميع الطلبات المحفوظة؟")) return;
+      saveOrders([]);
+      render();
+    });
+
+    document.getElementById("minusBtn").addEventListener("click", () => {
+      qtyEl.value = Math.max(1, Number(qtyEl.value || 1) - 1);
+      calcPrice();
+      saveDraft();
+    });
+
+    document.getElementById("plusBtn").addEventListener("click", () => {
+      qtyEl.value = Math.max(1, Number(qtyEl.value || 0) + 1);
+      calcPrice();
+      saveDraft();
+    });
+
+    document.querySelectorAll(".preset").forEach(btn => {
+      btn.addEventListener("click", () => {
+        qtyEl.value = btn.dataset.val;
+        calcPrice();
+        saveDraft();
+      });
+    });
+
+    regionEl.addEventListener("change", () => { fillCities(regionEl.value); saveDraft(); });
+    cityEl.addEventListener("change", () => { toggleCustomCity(); saveDraft(); });
+    [nameEl, phoneEl, customCityEl, qtyEl, notesEl].forEach(el => {
+      el.addEventListener("input", () => { calcPrice(); saveDraft(); });
+    });
+    typeEl.addEventListener("change", () => { calcPrice(); saveDraft(); });
+
+    function currentFormOrder() {
+      const p = calcPrice();
+      return {
+        ref: currentRef,
+        name: nameEl.value.trim(),
+        phone: phoneEl.value.trim(),
+        city: getSelectedCity(),
+        typeLabel: typeEl.options[typeEl.selectedIndex].text,
+        qty: p.qty,
+        subtotal: p.subtotal.toFixed(2),
+        vat: p.vat.toFixed(2),
+        total: p.total.toFixed(2),
+        notes: notesEl.value.trim()
+      };
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const order = currentFormOrder();
+      const orders = getOrders();
+      orders.unshift(order);
+      saveOrders(orders);
+      localStorage.removeItem(DRAFT_KEY);
+      form.reset();
+      qtyEl.value = 25;
+      regionEl.value = "المدينة المنورة";
+      fillCities("المدينة المنورة", "ينبع");
+      currentRef = makeRef();
+      calcPrice();
+      render();
+      await sendToGoogleSheets(order);
+    });
+
+    document.getElementById("sendWa").addEventListener("click", () => {
+      openWhatsApp(buildWaText(currentFormOrder()));
+    });
+
+    document.getElementById("copyWa").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(buildWaText(currentFormOrder())); setStatus("تم نسخ الملخص."); } catch {}
+    });
+
+    document.getElementById("exportCsv").addEventListener("click", () => {
+      const orders = getOrders();
+      if (!orders.length) return;
+      const headers = ["المرجع", "العميل", "الجوال", "الموقع", "النوع", "الكمية", "قبل الضريبة", "الضريبة", "الإجمالي", "ملاحظات"];
+      const rows = orders.map(o => [o.ref, o.name, o.phone, o.city, o.typeLabel, o.qty, o.subtotal, o.vat, o.total, o.notes]);
+      const csv = "\uFEFF" + [headers, ...rows].map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "company-dhb-orders.csv";
+      a.click();
+    });
+
+    loadDraft();
+    calcPrice();
+    render();
+  </script>
+</body>
+</html>
