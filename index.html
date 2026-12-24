@@ -331,6 +331,7 @@
     const VAT_RATE = 0.15;
     const KEY = "dhb_orders_v1";
     const DRAFT_KEY = "dhb_draft_v1";
+    const SPLASH_DURATION = 4500; // 4.5 ثانية
 
     const SAUDI_REGIONS = {
       "الرياض": ["الرياض", "الخرج", "الدرعية", "المجمعة", "الدوادمي", "الزلفي", "وادي الدواسر", "عفيف", "مكان آخر"],
@@ -350,13 +351,31 @@
 
     const splashEl = document.getElementById("splash");
     const splashImg = document.getElementById("splashImg");
-    function hideSplash() { splashEl.classList.add("hide"); }
-    splashImg.addEventListener("error", () => { splashImg.style.display = "none"; hideSplash(); });
-    setTimeout(hideSplash, 1100);
-    window.addEventListener("load", () => setTimeout(hideSplash, 500));
+    let splashDone = false;
+
+    function hideSplash() {
+      if (splashDone) return;
+      splashDone = true;
+      splashEl.classList.add("hide");
+    }
+
+    splashImg.addEventListener("error", () => {
+      splashImg.style.display = "none";
+    });
+
+    const splashTimer = setTimeout(hideSplash, SPLASH_DURATION);
+    window.addEventListener("load", () => {
+      clearTimeout(splashTimer);
+      setTimeout(hideSplash, SPLASH_DURATION);
+    });
 
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+      window.addEventListener("load", async () => {
+        try {
+          const reg = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+          reg.update().catch(() => {});
+        } catch {}
+      });
     }
 
     const regionEl = document.getElementById("regionSelect");
