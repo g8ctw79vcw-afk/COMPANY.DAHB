@@ -4,17 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>شركة دهب المميزة للمقاولات | طلب طبالي</title>
-  <meta name="description" content="اطلب طبالي 120×100 و110×110 من شركة دهب المميزة للمقاولات مع حساب فوري للإجمالي والضريبة وتحويل مباشر على واتساب." />
-  <meta property="og:title" content="شركة دهب المميزة للمقاولات — طبالي" />
-  <meta property="og:description" content="التزامنا بالمواعيد خط أحمر — التسليم بيتم بالضبط زي ما اتفقنا." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://g8ctw79vcw-afk.github.io/COMPANY.DAHB/" />
-  <meta property="og:image" content="https://g8ctw79vcw-afk.github.io/COMPANY.DAHB/founder-anime.jpg" />
-  <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#d4af37" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0b0d12;
@@ -26,11 +16,8 @@
       --border: rgba(255, 255, 255, 0.12);
       --input-bg: #0d1017;
       --ok: #38c172;
-      --warn: #f59e0b;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
@@ -42,340 +29,295 @@
       justify-content: center;
       padding: 20px;
     }
-
     .card {
       width: 100%;
       max-width: 650px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 26px;
+      padding: 24px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-
-    .offline-banner {
-      display: none;
-      margin-bottom: 14px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fde68a;
-      font-size: 12.5px;
-      text-align: center;
+    .header { text-align: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px; }
+    .header h1 { margin: 0 0 4px; font-size: 24px; }
+    .sub { color: var(--gold); font-weight: 700; margin-bottom: 8px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px;
+      color: #d6f5e3; background: rgba(56, 193, 114, 0.12);
+      border: 1px solid rgba(56, 193, 114, 0.35); padding: 4px 10px; border-radius: 999px;
     }
-    .offline-banner.show { display: block; }
-
-    .brand-header {
-      text-align: center;
-      padding-bottom: 18px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 14px;
-      margin-bottom: 10px;
-      border-radius: 12px;
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-    }
-
-    .brand-title { margin: 0 0 6px; font-size: 25px; font-weight: 800; color: var(--text); }
-    .brand-sub { margin: 0 0 12px; font-size: 18px; font-weight: 700; color: var(--gold); }
-
-    .founder-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 8px 16px 8px 10px;
-      border-radius: 999px;
-      background: radial-gradient(circle at top, #181e2c 0%, var(--bg) 85%);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-    }
-
-    .founder-avatar-wrap {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      border: 2px solid var(--gold);
-      background: radial-gradient(circle at top, #181e2c 0%, var(--bg) 85%);
-      flex-shrink: 0;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .founder-avatar {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 14%;
-      display: block;
-    }
-
-    .brand-signature {
-      margin: 0;
-      font-family: "Aref Ruqaa", cursive, serif;
-      font-size: 25px;
-      color: #dce2ea;
-      line-height: 1.1;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 10px;
-      font-size: 12px;
-      color: #d6f5e3;
-      background: rgba(56, 193, 114, 0.12);
-      border: 1px solid rgba(56, 193, 114, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
-
-    p.subtitle { margin: 0 0 12px; color: var(--muted); font-size: 14px; line-height: 1.6; text-align: center; }
-
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 14px; }
-
-    .badge {
-      font-size: 12px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      color: #f6e7b2;
-    }
-
     .ref-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      margin-bottom: 14px;
-      font-size: 12px;
-      color: var(--muted);
+      display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      background: rgba(255,255,255,0.03); border: 1px dashed var(--border);
+      border-radius: 10px; padding: 8px 12px; margin-bottom: 14px; font-size: 12px; color: var(--muted);
     }
     .ref-bar strong { color: var(--gold); }
-
-    .field { margin-bottom: 13px; }
+    .field { margin-bottom: 12px; }
     label { display: block; font-size: 13px; margin-bottom: 6px; color: #dce2ea; }
-    .hint { display: block; margin-top: 5px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
-
     input, select, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--input-bg);
-      color: var(--text);
-      font-size: 15px;
-      outline: none;
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 15px;
     }
-
-    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
-
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 540px) { .row { grid-template-columns: 1fr; } }
-
-    .quick-qty { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .qty-chip {
-      padding: 5px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--input-bg);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .qty-chip:hover { border-color: var(--gold); color: var(--gold); }
-
     .toggle-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      margin-bottom: 13px;
-      font-size: 12.5px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 10px; background: var(--input-bg);
+      border: 1px solid var(--border); margin-bottom: 12px; font-size: 13px;
     }
-
-    .toggle-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      color: #dce2ea;
-      margin: 0;
-    }
-    .toggle-label input[type="checkbox"] { width: auto; accent-color: var(--gold); }
-
+    .toggle-row label { display: inline-flex; align-items: center; gap: 8px; margin: 0; cursor: pointer; }
+    .toggle-row input { width: auto; accent-color: var(--gold); }
     .total-box {
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 14px;
     }
-
-    .total-top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
-    .total-top strong { color: var(--gold); font-size: 17px; }
-    .total-line { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12.5px; color: #dce2ea; }
-    .total-sub { margin-top: 6px; font-size: 12px; color: #f6e7b2; }
-    .total-note { margin-top: 4px; font-size: 11.5px; color: var(--muted); }
-
-    .btn-primary {
-      width: 100%;
-      margin-top: 4px;
-      padding: 14px;
-      border: none;
-      border-radius: 12px;
-      background: var(--gold);
-      color: #0b0d12;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
+    .line { display: flex; justify-content: space-between; margin-top: 6px; font-size: 13px; }
+    .line:first-child { margin-top: 0; font-size: 15px; font-weight: 700; color: var(--gold); }
+    .btn {
+      width: 100%; padding: 14px; border: none; border-radius: 12px;
+      background: var(--gold); color: #0b0d12; font-size: 16px; font-weight: 700; cursor: pointer;
     }
-    .btn-primary:hover { background: var(--gold-hover); }
-
-    .actions-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 10px; }
-    @media (max-width: 600px) { .actions-row { grid-template-columns: repeat(3, 1fr); } }
-
-    .btn-secondary {
-      padding: 10px 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--input-bg);
-      color: var(--text);
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
+    .btn:hover { background: var(--gold-hover); }
+    .status { margin-top: 10px; text-align: center; color: var(--gold); font-size: 13px; min-height: 18px; }
+    .history { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 14px; }
+    .history-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; color: var(--gold); }
+    .link-btn { background: none; border: none; color: var(--gold); text-decoration: underline; cursor: pointer; font-size: 12px; }
+    .item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: var(--input-bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; font-size: 12.5px;
     }
-    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
-
-    .meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .link-btn {
-      background: none;
-      border: none;
-      color: var(--gold);
-      font-size: 11.5px;
-      cursor: pointer;
-      padding: 0;
-      text-decoration: underline;
-    }
-
-    .status-msg { margin-top: 10px; font-size: 12.5px; color: var(--gold); text-align: center; min-height: 18px; }
-
-    .history-box {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    .history-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gold);
-    }
-
-    .history-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-
-    .history-list { display: grid; gap: 8px; }
-    .history-item {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      font-size: 12px;
-    }
-    .history-item small { display: block; color: var(--muted); margin-top: 2px; }
-    .history-controls { display: flex; align-items: center; gap: 6px; }
-    .history-controls select { width: auto; padding: 5px 8px; font-size: 11.5px; }
-    .history-empty { font-size: 12px; color: var(--muted); }
-
-    .footer-contact {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .footer-contact a { color: var(--gold); text-decoration: none; font-weight: 600; }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal-card {
-      width: 100%;
-      max-width: 680px;
-      background: var(--card);
-      border: 1px solid var(--gold);
-      border-radius: 14px;
-      padding: 16px;
-      text-align: center;
-    }
-    .modal-card img { width: 100%; max-width: 640px; height: auto; border-radius: 10px; display: inline-block; border: 1px solid var(--border); }
-    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
-
-    @media print {
-      @page { size: A4 portrait; margin: 10mm; }
-      body { background: #fff; color: #000; padding: 0; display: block; font-size: 12px; }
-      .card { box-shadow: none; border: 1px solid #bbb; background: #fff; color: #000; max-width: 100%; padding: 14px; border-radius: 8px; }
-      .offline-banner, .status-pill, .quick-qty, .toggle-row, .btn-primary, .actions-row, .meta-bar, .status-msg, .history-box, .modal-backdrop { display: none !important; }
-      .brand-title, .brand-signature { color: #000; }
-      .brand-sub, .ref-bar strong, .total-top strong { color: #7a5c00; }
-      input, select, textarea { border: 1px solid #999; background: #fff; color: #000; padding: 7px 9px; font-size: 12px; }
-    }
+    .item small { display: block; color: var(--muted); }
+    .item select { width: auto; padding: 6px 8px; font-size: 12px; }
   </style>
 </head>
+<body>
+  <main class="card">
+    <header class="header">
+      <h1>شركة دهب المميزة للمقاولات</h1>
+      <div class="sub">طبالي — طارق السيد</div>
+      <span class="pill"><span class="dot"></span>جاهزون لاستقبال الطلبات</span>
+    </header>
+
+    <div class="ref-bar">
+      <span>مرجع الطلب: <strong id="orderRef">DHB-000000-00</strong></span>
+      <span>النسخة: <strong>v2.3 ثابتة</strong></span>
+    </div>
+
+    <form id="palletForm">
+      <div class="field">
+        <label for="customerName">الاسم أو اسم الشركة *</label>
+        <input id="customerName" type="text" required placeholder="مثال: مؤسسة النور" />
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="phone">رقم الجوال *</label>
+          <input id="phone" type="tel" required placeholder="05xxxxxxxx" />
+        </div>
+        <div class="field">
+          <label for="city">المدينة / موقع التسليم *</label>
+          <input id="city" type="text" required placeholder="الرياض - حي..." />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="palletType">نوع الطبلية *</label>
+          <select id="palletType" required>
+            <option value="">اختر النوع</option>
+            <option value="طبالي 120*100 — 18 ريال" data-price="18">طبالي 120*100 — 18 ريال</option>
+            <option value="طبالي 110*110 — 21 ريال" data-price="21">طبالي 110*110 — 21 ريال</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="quantity">الكمية *</label>
+          <input id="quantity" type="number" min="1" required placeholder="مثال: 50" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="deliveryMode">آلية التوريد</label>
+          <select id="deliveryMode">
+            <option value="توصيل للموقع">توصيل للموقع</option>
+            <option value="استلام من المستودع">استلام من المستودع</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="shippingZone">نطاق النقل التقديري</label>
+          <select id="shippingZone">
+            <option value="0">بدون تقدير نقل</option>
+            <option value="180">الرياض (~180 ريال)</option>
+            <option value="350">الخرج (~350 ريال)</option>
+            <option value="650">الدمام / الخبر (~650 ريال)</option>
+            <option value="850">جدة / مكة (~850 ريال)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <label><input id="vatToggle" type="checkbox" /> إضافة ضريبة قيمة مضافة (15%)</label>
+      </div>
+
+      <div class="total-box">
+        <div class="line"><span>الإجمالي الشامل التقديري:</span><span id="grandTotal">0 ريال</span></div>
+        <div class="line"><span>الطبالي:</span><span id="subtotalText">0 ريال</span></div>
+        <div class="line"><span>النقل:</span><span id="shippingText">0 ريال</span></div>
+        <div class="line"><span>الضريبة:</span><span id="vatText">0 ريال</span></div>
+      </div>
+
+      <div class="field">
+        <label for="notes">ملاحظات</label>
+        <textarea id="notes" rows="2" placeholder="موعد التسليم أو أي تفاصيل"></textarea>
+      </div>
+
+      <button class="btn" type="submit">تسجيل الطلب وإرسال واتساب</button>
+      <div id="status" class="status"></div>
+    </form>
+
+    <section class="history">
+      <div class="history-head">
+        <span>سجل الطلبات على هذا الجهاز</span>
+        <div>
+          <button type="button" id="exportCsv" class="link-btn">تصدير CSV</button>
+          <button type="button" id="clearHistory" class="link-btn">مسح السجل</button>
+        </div>
+      </div>
+      <div id="historyList"></div>
+    </section>
+  </main>
+
+  <script>
+    const WHATSAPP = "966563206840";
+    const HISTORY_KEY = "dahab_orders_simple_v1";
+    const STATUSES = ["جديد", "تم التسعير", "في الطريق", "مكتمل"];
+
+    const nameEl = document.getElementById("customerName");
+    const phoneEl = document.getElementById("phone");
+    const cityEl = document.getElementById("city");
+    const typeEl = document.getElementById("palletType");
+    const qtyEl = document.getElementById("quantity");
+    const deliveryEl = document.getElementById("deliveryMode");
+    const shippingEl = document.getElementById("shippingZone");
+    const vatEl = document.getElementById("vatToggle");
+    const notesEl = document.getElementById("notes");
+    const refEl = document.getElementById("orderRef");
+    const statusEl = document.getElementById("status");
+    const listEl = document.getElementById("historyList");
+
+    function makeRef() {
+      const n = new Date();
+      return `DHB-${String(n.getFullYear()).slice(-2)}${String(n.getMonth()+1).padStart(2,"0")}${String(n.getDate()).padStart(2,"0")}-${Math.floor(10+Math.random()*89)}`;
+    }
+    let currentRef = makeRef();
+    refEl.textContent = currentRef;
+
+    function calc() {
+      const unit = Number(typeEl.options[typeEl.selectedIndex]?.dataset?.price || 0);
+      const qty = Math.max(0, Number(qtyEl.value || 0));
+      const subtotal = unit * qty;
+      const shipping = deliveryEl.value.includes("استلام") ? 0 : Number(shippingEl.value || 0);
+      const vat = vatEl.checked ? Math.round((subtotal + shipping) * 0.15) : 0;
+      const grandTotal = subtotal + shipping + vat;
+
+      document.getElementById("subtotalText").textContent = `${subtotal.toLocaleString("en-US")} ريال`;
+      document.getElementById("shippingText").textContent = `${shipping.toLocaleString("en-US")} ريال`;
+      document.getElementById("vatText").textContent = `${vat.toLocaleString("en-US")} ريال`;
+      document.getElementById("grandTotal").textContent = `${grandTotal.toLocaleString("en-US")} ريال`;
+      return { qty, grandTotal };
+    }
+
+    function getOrders() {
+      try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch { return []; }
+    }
+    function saveOrders(arr) {
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(arr.slice(0, 30))); } catch {}
+    }
+
+    function renderOrders() {
+      const orders = getOrders();
+      if (!orders.length) {
+        listEl.innerHTML = '<div style="color:var(--muted);font-size:12.5px;">لا توجد طلبات مسجلة بعد.</div>';
+        return;
+      }
+      listEl.innerHTML = orders.map((o, i) => `
+        <div class="item">
+          <div>
+            <strong>${o.ref}</strong> — ${Number(o.grandTotal).toLocaleString("en-US")} ريال
+            <small>${o.name} | ${o.city} | كمية: ${o.qty}</small>
+          </div>
+          <select data-idx="${i}">
+            ${STATUSES.map(s => `<option value="${s}" ${o.status === s ? "selected" : ""}>${s}</option>`).join("")}
+          </select>
+        </div>
+      `).join("");
+
+      listEl.querySelectorAll("select").forEach(sel => {
+        sel.addEventListener("change", () => {
+          const arr = getOrders();
+          arr[Number(sel.dataset.idx)].status = sel.value;
+          saveOrders(arr);
+          statusEl.textContent = `تم تحديث حالة ${arr[Number(sel.dataset.idx)].ref}`;
+        });
+      });
+    }
+
+    [typeEl, qtyEl, deliveryEl, shippingEl, vatEl].forEach(el => el.addEventListener("change", calc));
+    qtyEl.addEventListener("input", calc);
+
+    document.getElementById("palletForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const { qty, grandTotal } = calc();
+      const orders = getOrders().filter(x => x.ref !== currentRef);
+      orders.unshift({
+        ref: currentRef,
+        status: "جديد",
+        name: nameEl.value.trim(),
+        phone: phoneEl.value.trim(),
+        city: cityEl.value.trim(),
+        type: typeEl.value,
+        qty,
+        grandTotal
+      });
+      saveOrders(orders);
+      renderOrders();
+
+      const msg =
+        `طلب طبالي - شركة دهب المميزة للمقاولات\n` +
+        `المرجع: ${currentRef}\n` +
+        `الاسم: ${nameEl.value.trim()}\n` +
+        `الجوال: ${phoneEl.value.trim()}\n` +
+        `المدينة: ${cityEl.value.trim()}\n` +
+        `النوع: ${typeEl.value} × ${qty}\n` +
+        `الإجمالي التقديري: ${grandTotal} ريال\n` +
+        `ملاحظات: ${notesEl.value.trim() || "لا توجد"}`;
+
+      statusEl.textContent = "تم تسجيل الطلب في سجل الجهاز.";
+      currentRef = makeRef();
+      refEl.textContent = currentRef;
+      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("exportCsv").addEventListener("click", () => {
+      const orders = getOrders();
+      if (!orders.length) return (statusEl.textContent = "لا توجد طلبات للتصدير.");
+      const rows = [["Ref","Status","Name","Phone","City","Type","Qty","GrandTotal"], ...orders.map(o => [o.ref,o.status,o.name,o.phone,o.city,o.type,o.qty,o.grandTotal])];
+      const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v||"").replace(/"/g,'""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = "dahab-orders.csv";
+      a.click();
+    });
+
+    document.getElementById("clearHistory").addEventListener("click", () => {
+      localStorage.removeItem(HISTORY_KEY);
+      renderOrders();
+      statusEl.textContent = "تم مسح السجل.";
+    });
+
+    calc();
+    renderOrders();
+  </script>
+</body>
+</html>
