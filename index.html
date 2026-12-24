@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>شركة دهب المميزة للمقاولات | طلب طبالي</title>
   <meta name="theme-color" content="#d4af37" />
+  <link rel="manifest" href="manifest.json" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <style>
     :root {
       --bg: #0b0d12;
@@ -93,16 +96,23 @@
 </head>
 <body>
   <main class="card">
-    <header class="header">
+   
+
+       <header class="header">
       <h1>شركة دهب المميزة للمقاولات</h1>
-      <div class="sub">طبالي — طارق السيد</div>
-      <span class="pill"><span class="dot"></span>جاهزون لاستقبال الطلبات</span>
+      <div class="sub">طبالي</div>
+      <div style="display:inline-flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <img src="founder-anime.jpg" alt="طارق السيد" style="width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center 14%;border:2px solid var(--gold);" />
+        <span style="font-weight:700;color:#dce2ea;">طارق السيد</span>
+      </div>
+      <div><span class="pill"><span class="dot"></span>جاهزون لاستقبال الطلبات</span></div>
     </header>
 
     <div class="ref-bar">
       <span>مرجع الطلب: <strong id="orderRef">DHB-000000-00</strong></span>
       <span>النسخة: <strong>v2.3 ثابتة</strong></span>
     </div>
+
 
     <form id="palletForm">
       <div class="field">
